@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>EcoEra uses the camera to capture photographs of environmental problems for environmental reporting.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>EcoEra uses your location to detect the GPS coordinates and local administrative area of reported issues.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

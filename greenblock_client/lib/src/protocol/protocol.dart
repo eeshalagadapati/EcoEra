@@ -11,7 +11,15 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:greenblock_client/src/protocol/issues/issue_category_info.dart'
+    as _irurxu8a;
+import 'package:greenblock_client/src/protocol/issues/issue_detail.dart'
+    as _ido6xyo0;
+import 'package:greenblock_client/src/protocol/issues/issue_update.dart'
+    as _iu14dl9o;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'auth/auth_session_result.dart' as _i9zpdl2u;
+import 'auth/resident_session.dart' as _isz5oyfj;
 import 'foundation/action_record.dart' as _i6d5i2yz;
 import 'foundation/action_verification_status.dart' as _ib4g5j8p;
 import 'foundation/badge_definition.dart' as _i614tijk;
@@ -32,6 +40,20 @@ import 'game/mission_completion.dart' as _i7er8bvr;
 import 'game/mission_status.dart' as _ir61fo3o;
 import 'game/neighbor.dart' as _idy4bvyi;
 import 'game/neighborhood_snapshot.dart' as _inaot9ja;
+import 'issues/create_issue_request.dart' as _itcjp41a;
+import 'issues/environmental_issue.dart' as _izy8rc0i;
+import 'issues/issue_attachment.dart' as _ieawux3e;
+import 'issues/issue_category.dart' as _iqhg2ndo;
+import 'issues/issue_category_info.dart' as _igvev6wn;
+import 'issues/issue_detail.dart' as _i80yhykr;
+import 'issues/issue_exception.dart' as _i27ihrr3;
+import 'issues/issue_priority.dart' as _igu4171s;
+import 'issues/issue_status.dart' as _in4yqtgw;
+import 'issues/issue_update.dart' as _ixik5ob1;
+import 'issues/reverse_geocode_result.dart' as _ignv9bvf;
+import 'issues/upload_preparation_result.dart' as _it1jqxiu;
+export 'auth/auth_session_result.dart';
+export 'auth/resident_session.dart';
 export 'foundation/action_record.dart';
 export 'foundation/action_verification_status.dart';
 export 'foundation/badge_definition.dart';
@@ -52,6 +74,18 @@ export 'game/mission_completion.dart';
 export 'game/mission_status.dart';
 export 'game/neighbor.dart';
 export 'game/neighborhood_snapshot.dart';
+export 'issues/create_issue_request.dart';
+export 'issues/environmental_issue.dart';
+export 'issues/issue_attachment.dart';
+export 'issues/issue_category.dart';
+export 'issues/issue_category_info.dart';
+export 'issues/issue_detail.dart';
+export 'issues/issue_exception.dart';
+export 'issues/issue_priority.dart';
+export 'issues/issue_status.dart';
+export 'issues/issue_update.dart';
+export 'issues/reverse_geocode_result.dart';
+export 'issues/upload_preparation_result.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -67,6 +101,8 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_i9zpdl2u.AuthSessionResult>,
+          _isc.getType<_isz5oyfj.ResidentSession>,
           _isc.getType<_i6d5i2yz.ActionRecord>,
           _isc.getType<_ib4g5j8p.ActionVerificationStatus>,
           _isc.getType<_i614tijk.BadgeDefinition>,
@@ -87,6 +123,20 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir61fo3o.MissionStatus>,
           _isc.getType<_idy4bvyi.Neighbor>,
           _isc.getType<_inaot9ja.NeighborhoodSnapshot>,
+          _isc.getType<_itcjp41a.CreateIssueRequest>,
+          _isc.getType<_izy8rc0i.EnvironmentalIssue>,
+          _isc.getType<_ieawux3e.IssueAttachment>,
+          _isc.getType<_iqhg2ndo.IssueCategory>,
+          _isc.getType<_igvev6wn.IssueCategoryInfo>,
+          _isc.getType<_i80yhykr.IssueDetail>,
+          _isc.getType<_i27ihrr3.IssueException>,
+          _isc.getType<_igu4171s.IssuePriority>,
+          _isc.getType<_in4yqtgw.EnvironmentalIssueStatus>,
+          _isc.getType<_ixik5ob1.IssueUpdate>,
+          _isc.getType<_ignv9bvf.ReverseGeocodeResult>,
+          _isc.getType<_it1jqxiu.UploadPreparationResult>,
+          _isc.getType<_i9zpdl2u.AuthSessionResult?>,
+          _isc.getType<_isz5oyfj.ResidentSession?>,
           _isc.getType<_i6d5i2yz.ActionRecord?>,
           _isc.getType<_ib4g5j8p.ActionVerificationStatus?>,
           _isc.getType<_i614tijk.BadgeDefinition?>,
@@ -107,12 +157,31 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir61fo3o.MissionStatus?>,
           _isc.getType<_idy4bvyi.Neighbor?>,
           _isc.getType<_inaot9ja.NeighborhoodSnapshot?>,
+          _isc.getType<_itcjp41a.CreateIssueRequest?>,
+          _isc.getType<_izy8rc0i.EnvironmentalIssue?>,
+          _isc.getType<_ieawux3e.IssueAttachment?>,
+          _isc.getType<_iqhg2ndo.IssueCategory?>,
+          _isc.getType<_igvev6wn.IssueCategoryInfo?>,
+          _isc.getType<_i80yhykr.IssueDetail?>,
+          _isc.getType<_i27ihrr3.IssueException?>,
+          _isc.getType<_igu4171s.IssuePriority?>,
+          _isc.getType<_in4yqtgw.EnvironmentalIssueStatus?>,
+          _isc.getType<_ixik5ob1.IssueUpdate?>,
+          _isc.getType<_ignv9bvf.ReverseGeocodeResult?>,
+          _isc.getType<_it1jqxiu.UploadPreparationResult?>,
           _isc.getType<List<_ir61fo3o.MissionStatus>>,
           _isc.getType<List<_idy4bvyi.Neighbor>>,
           _isc.getType<List<_ianuvd3r.ActivityEntry>>,
+          _isc.getType<List<_ixik5ob1.IssueUpdate>>,
+          _isc.getType<List<_ieawux3e.IssueAttachment>>,
+          _isc.getType<List<_irurxu8a.IssueCategoryInfo>>,
+          _isc.getType<List<_ido6xyo0.IssueDetail>>,
+          _isc.getType<List<_iu14dl9o.IssueUpdate>>,
         ],
         modules: const [],
         classNames: const [
+          'AuthSessionResult',
+          'ResidentSession',
           'ActionRecord',
           'ActionVerificationStatus',
           'BadgeDefinition',
@@ -133,6 +202,18 @@ class Protocol extends _isc.SerializationManager
           'MissionStatus',
           'Neighbor',
           'NeighborhoodSnapshot',
+          'CreateIssueRequest',
+          'EnvironmentalIssue',
+          'IssueAttachment',
+          'IssueCategory',
+          'IssueCategoryInfo',
+          'IssueDetail',
+          'IssueException',
+          'IssuePriority',
+          'EnvironmentalIssueStatus',
+          'IssueUpdate',
+          'ReverseGeocodeResult',
+          'UploadPreparationResult',
         ],
       );
 
@@ -160,6 +241,12 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _i9zpdl2u.AuthSessionResult) {
+      return _i9zpdl2u.AuthSessionResult.fromJson(data) as T;
+    }
+    if (t == _isz5oyfj.ResidentSession) {
+      return _isz5oyfj.ResidentSession.fromJson(data) as T;
+    }
     if (t == _i6d5i2yz.ActionRecord) {
       return _i6d5i2yz.ActionRecord.fromJson(data) as T;
     }
@@ -219,6 +306,50 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _inaot9ja.NeighborhoodSnapshot) {
       return _inaot9ja.NeighborhoodSnapshot.fromJson(data) as T;
+    }
+    if (t == _itcjp41a.CreateIssueRequest) {
+      return _itcjp41a.CreateIssueRequest.fromJson(data) as T;
+    }
+    if (t == _izy8rc0i.EnvironmentalIssue) {
+      return _izy8rc0i.EnvironmentalIssue.fromJson(data) as T;
+    }
+    if (t == _ieawux3e.IssueAttachment) {
+      return _ieawux3e.IssueAttachment.fromJson(data) as T;
+    }
+    if (t == _iqhg2ndo.IssueCategory) {
+      return _iqhg2ndo.IssueCategory.fromJson(data) as T;
+    }
+    if (t == _igvev6wn.IssueCategoryInfo) {
+      return _igvev6wn.IssueCategoryInfo.fromJson(data) as T;
+    }
+    if (t == _i80yhykr.IssueDetail) {
+      return _i80yhykr.IssueDetail.fromJson(data) as T;
+    }
+    if (t == _i27ihrr3.IssueException) {
+      return _i27ihrr3.IssueException.fromJson(data) as T;
+    }
+    if (t == _igu4171s.IssuePriority) {
+      return _igu4171s.IssuePriority.fromJson(data) as T;
+    }
+    if (t == _in4yqtgw.EnvironmentalIssueStatus) {
+      return _in4yqtgw.EnvironmentalIssueStatus.fromJson(data) as T;
+    }
+    if (t == _ixik5ob1.IssueUpdate) {
+      return _ixik5ob1.IssueUpdate.fromJson(data) as T;
+    }
+    if (t == _ignv9bvf.ReverseGeocodeResult) {
+      return _ignv9bvf.ReverseGeocodeResult.fromJson(data) as T;
+    }
+    if (t == _it1jqxiu.UploadPreparationResult) {
+      return _it1jqxiu.UploadPreparationResult.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_i9zpdl2u.AuthSessionResult?>()) {
+      return (data != null ? _i9zpdl2u.AuthSessionResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_isz5oyfj.ResidentSession?>()) {
+      return (data != null ? _isz5oyfj.ResidentSession.fromJson(data) : null)
+          as T;
     }
     if (t == _isc.getType<_i6d5i2yz.ActionRecord?>()) {
       return (data != null ? _i6d5i2yz.ActionRecord.fromJson(data) : null) as T;
@@ -298,6 +429,58 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    if (t == _isc.getType<_itcjp41a.CreateIssueRequest?>()) {
+      return (data != null ? _itcjp41a.CreateIssueRequest.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_izy8rc0i.EnvironmentalIssue?>()) {
+      return (data != null ? _izy8rc0i.EnvironmentalIssue.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ieawux3e.IssueAttachment?>()) {
+      return (data != null ? _ieawux3e.IssueAttachment.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iqhg2ndo.IssueCategory?>()) {
+      return (data != null ? _iqhg2ndo.IssueCategory.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_igvev6wn.IssueCategoryInfo?>()) {
+      return (data != null ? _igvev6wn.IssueCategoryInfo.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i80yhykr.IssueDetail?>()) {
+      return (data != null ? _i80yhykr.IssueDetail.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i27ihrr3.IssueException?>()) {
+      return (data != null ? _i27ihrr3.IssueException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_igu4171s.IssuePriority?>()) {
+      return (data != null ? _igu4171s.IssuePriority.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_in4yqtgw.EnvironmentalIssueStatus?>()) {
+      return (data != null
+              ? _in4yqtgw.EnvironmentalIssueStatus.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ixik5ob1.IssueUpdate?>()) {
+      return (data != null ? _ixik5ob1.IssueUpdate.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ignv9bvf.ReverseGeocodeResult?>()) {
+      return (data != null
+              ? _ignv9bvf.ReverseGeocodeResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_it1jqxiu.UploadPreparationResult?>()) {
+      return (data != null
+              ? _it1jqxiu.UploadPreparationResult.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == List<_ir61fo3o.MissionStatus>) {
       return (data as List)
               .map((e) => deserialize<_ir61fo3o.MissionStatus>(e))
@@ -316,11 +499,43 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ixik5ob1.IssueUpdate>) {
+      return (data as List)
+              .map((e) => deserialize<_ixik5ob1.IssueUpdate>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ieawux3e.IssueAttachment>) {
+      return (data as List)
+              .map((e) => deserialize<_ieawux3e.IssueAttachment>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_irurxu8a.IssueCategoryInfo>) {
+      return (data as List)
+              .map((e) => deserialize<_irurxu8a.IssueCategoryInfo>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ido6xyo0.IssueDetail>) {
+      return (data as List)
+              .map((e) => deserialize<_ido6xyo0.IssueDetail>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iu14dl9o.IssueUpdate>) {
+      return (data as List)
+              .map((e) => deserialize<_iu14dl9o.IssueUpdate>(e))
+              .toList()
+          as T;
+    }
     return super.deserialize<T>(data, t);
   }
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _i9zpdl2u.AuthSessionResult => 'AuthSessionResult',
+      _isz5oyfj.ResidentSession => 'ResidentSession',
       _i6d5i2yz.ActionRecord => 'ActionRecord',
       _ib4g5j8p.ActionVerificationStatus => 'ActionVerificationStatus',
       _i614tijk.BadgeDefinition => 'BadgeDefinition',
@@ -341,6 +556,18 @@ class Protocol extends _isc.SerializationManager
       _ir61fo3o.MissionStatus => 'MissionStatus',
       _idy4bvyi.Neighbor => 'Neighbor',
       _inaot9ja.NeighborhoodSnapshot => 'NeighborhoodSnapshot',
+      _itcjp41a.CreateIssueRequest => 'CreateIssueRequest',
+      _izy8rc0i.EnvironmentalIssue => 'EnvironmentalIssue',
+      _ieawux3e.IssueAttachment => 'IssueAttachment',
+      _iqhg2ndo.IssueCategory => 'IssueCategory',
+      _igvev6wn.IssueCategoryInfo => 'IssueCategoryInfo',
+      _i80yhykr.IssueDetail => 'IssueDetail',
+      _i27ihrr3.IssueException => 'IssueException',
+      _igu4171s.IssuePriority => 'IssuePriority',
+      _in4yqtgw.EnvironmentalIssueStatus => 'EnvironmentalIssueStatus',
+      _ixik5ob1.IssueUpdate => 'IssueUpdate',
+      _ignv9bvf.ReverseGeocodeResult => 'ReverseGeocodeResult',
+      _it1jqxiu.UploadPreparationResult => 'UploadPreparationResult',
       _ => null,
     };
   }
@@ -355,6 +582,10 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _i9zpdl2u.AuthSessionResult():
+        return 'AuthSessionResult';
+      case _isz5oyfj.ResidentSession():
+        return 'ResidentSession';
       case _i6d5i2yz.ActionRecord():
         return 'ActionRecord';
       case _ib4g5j8p.ActionVerificationStatus():
@@ -395,6 +626,30 @@ class Protocol extends _isc.SerializationManager
         return 'Neighbor';
       case _inaot9ja.NeighborhoodSnapshot():
         return 'NeighborhoodSnapshot';
+      case _itcjp41a.CreateIssueRequest():
+        return 'CreateIssueRequest';
+      case _izy8rc0i.EnvironmentalIssue():
+        return 'EnvironmentalIssue';
+      case _ieawux3e.IssueAttachment():
+        return 'IssueAttachment';
+      case _iqhg2ndo.IssueCategory():
+        return 'IssueCategory';
+      case _igvev6wn.IssueCategoryInfo():
+        return 'IssueCategoryInfo';
+      case _i80yhykr.IssueDetail():
+        return 'IssueDetail';
+      case _i27ihrr3.IssueException():
+        return 'IssueException';
+      case _igu4171s.IssuePriority():
+        return 'IssuePriority';
+      case _in4yqtgw.EnvironmentalIssueStatus():
+        return 'EnvironmentalIssueStatus';
+      case _ixik5ob1.IssueUpdate():
+        return 'IssueUpdate';
+      case _ignv9bvf.ReverseGeocodeResult():
+        return 'ReverseGeocodeResult';
+      case _it1jqxiu.UploadPreparationResult():
+        return 'UploadPreparationResult';
     }
     return null;
   }
@@ -404,6 +659,12 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'AuthSessionResult') {
+      return deserialize<_i9zpdl2u.AuthSessionResult>(data['data']);
+    }
+    if (dataClassName == 'ResidentSession') {
+      return deserialize<_isz5oyfj.ResidentSession>(data['data']);
     }
     if (dataClassName == 'ActionRecord') {
       return deserialize<_i6d5i2yz.ActionRecord>(data['data']);
@@ -464,6 +725,42 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'NeighborhoodSnapshot') {
       return deserialize<_inaot9ja.NeighborhoodSnapshot>(data['data']);
+    }
+    if (dataClassName == 'CreateIssueRequest') {
+      return deserialize<_itcjp41a.CreateIssueRequest>(data['data']);
+    }
+    if (dataClassName == 'EnvironmentalIssue') {
+      return deserialize<_izy8rc0i.EnvironmentalIssue>(data['data']);
+    }
+    if (dataClassName == 'IssueAttachment') {
+      return deserialize<_ieawux3e.IssueAttachment>(data['data']);
+    }
+    if (dataClassName == 'IssueCategory') {
+      return deserialize<_iqhg2ndo.IssueCategory>(data['data']);
+    }
+    if (dataClassName == 'IssueCategoryInfo') {
+      return deserialize<_igvev6wn.IssueCategoryInfo>(data['data']);
+    }
+    if (dataClassName == 'IssueDetail') {
+      return deserialize<_i80yhykr.IssueDetail>(data['data']);
+    }
+    if (dataClassName == 'IssueException') {
+      return deserialize<_i27ihrr3.IssueException>(data['data']);
+    }
+    if (dataClassName == 'IssuePriority') {
+      return deserialize<_igu4171s.IssuePriority>(data['data']);
+    }
+    if (dataClassName == 'EnvironmentalIssueStatus') {
+      return deserialize<_in4yqtgw.EnvironmentalIssueStatus>(data['data']);
+    }
+    if (dataClassName == 'IssueUpdate') {
+      return deserialize<_ixik5ob1.IssueUpdate>(data['data']);
+    }
+    if (dataClassName == 'ReverseGeocodeResult') {
+      return deserialize<_ignv9bvf.ReverseGeocodeResult>(data['data']);
+    }
+    if (dataClassName == 'UploadPreparationResult') {
+      return deserialize<_it1jqxiu.UploadPreparationResult>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

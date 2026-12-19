@@ -140,6 +140,7 @@ void main() {
         theme: GreenblockTheme.light(),
         home: const MainShell(
           homeScreen: Scaffold(body: Center(child: Text('Home Content'))),
+          reportScreen: Scaffold(body: Center(child: Text('Report'))),
         ),
       ),
     );
@@ -209,6 +210,7 @@ void main() {
           ),
           child: MainShell(
             homeScreen: Scaffold(body: Center(child: Text('Home'))),
+            reportScreen: Scaffold(body: Center(child: Text('Report'))),
           ),
         ),
       ),

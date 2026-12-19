@@ -1,0 +1,25 @@
+### Photographic or documentary attachment associated with an issue.
+class: IssueAttachment
+table: issue_attachment
+fields:
+  ### Parent environmental issue ID.
+  issueId: int, relation(parent=environmental_issue, onDelete=Cascade)
+  ### Authenticated user who uploaded the attachment.
+  uploadedByUserId: int
+  ### Role of attachment: initial_evidence, resolution_evidence, or verification_evidence.
+  attachmentType: String
+  ### Storage path inside Serverpod cloud storage.
+  storagePath: String
+  ### Public download URL for rendering the image.
+  publicUrl: String
+  ### MIME type of the uploaded file.
+  mimeType: String
+  ### File size in bytes.
+  byteSize: int
+  ### Timestamp when the photo was captured.
+  capturedAt: DateTime
+  ### Timestamp when the attachment record was created.
+  createdAt: DateTime
+indexes:
+  issue_attachment_issue_idx:
+    fields: issueId

@@ -1,0 +1,14 @@
+### Structured administrative location resolved by the server from GPS coordinates.
+class: ReverseGeocodeResult
+fields:
+  village: String
+  mandal: String
+  district: String
+  state: String
+  pinCode: String
+  nearbyAddress: String
+  rawDisplayName: String?
+  rawAddressJson: String?
+  succeeded: bool
+  errorMessage: String?
+  fromCache: bool

@@ -1,0 +1,7 @@
+### Authentication session payload returned to the Flutter client.
+class: AuthSessionResult
+fields:
+  token: String
+  neighbor: Neighbor
+  role: String
+  expiresAt: DateTime

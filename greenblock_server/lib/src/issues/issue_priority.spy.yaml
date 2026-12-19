@@ -1,0 +1,8 @@
+### Priority levels for environmental complaints.
+enum: IssuePriority
+serialized: byName
+values:
+  - low
+  - medium
+  - high
+  - critical

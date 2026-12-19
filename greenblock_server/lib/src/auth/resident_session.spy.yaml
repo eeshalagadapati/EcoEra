@@ -1,0 +1,20 @@
+### Persisted authentication session for an EcoEra resident or operations user.
+class: ResidentSession
+table: resident_session
+fields:
+  ### SHA-256 hash of the bearer token presented by the client.
+  tokenHash: String
+  ### Resident ID from the neighbor table.
+  neighborId: int
+  ### Role assigned to this session ('resident', 'reviewer', or 'verifier').
+  role: String
+  ### Timestamp when the session was issued.
+  createdAt: DateTime
+  ### Timestamp when the session expires.
+  expiresAt: DateTime
+indexes:
+  resident_session_token_idx:
+    fields: tokenHash
+    unique: true
+  resident_session_neighbor_idx:
+    fields: neighborId

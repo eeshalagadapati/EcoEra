@@ -1,0 +1,25 @@
+### Chronological status update and audit trail entry for a complaint.
+class: IssueUpdate
+table: issue_update
+fields:
+  ### Parent environmental issue ID.
+  issueId: int, relation(parent=environmental_issue, onDelete=Cascade)
+  ### Status recorded at this milestone.
+  status: EnvironmentalIssueStatus
+  ### Short milestone heading shown on the tracking timeline.
+  title: String
+  ### Detailed note explaining the action or status change.
+  notes: String?
+  ### Optional user ID of the actor who triggered this update.
+  actorUserId: int?
+  ### Role of the actor: resident, reviewer, or verifier.
+  actorRole: String
+  ### Non-private display label for who performed the step.
+  actorLabel: String
+  ### Optional evidence photo URL attached to this update.
+  evidenceUrl: String?
+  ### Timestamp when this update occurred.
+  createdAt: DateTime
+indexes:
+  issue_update_issue_idx:
+    fields: issueId

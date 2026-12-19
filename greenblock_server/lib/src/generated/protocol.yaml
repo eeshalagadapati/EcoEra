@@ -1,4 +1,19 @@
+auth:
+  - signInAsResident:
+  - joinAndSignIn:
+  - currentResident:
+  - signOut:
 game:
   - getSnapshot:
   - completeMission:
   - joinNeighborhood:
+issue:
+  - getCategories:
+  - reverseGeocode:
+  - preparePhotoUpload:
+  - createIssue:
+  - updateEnvironmentalIssueStatus:
+  - getMyIssues:
+  - getIssueById:
+  - getIssueByComplaintId:
+  - getIssueHistory:

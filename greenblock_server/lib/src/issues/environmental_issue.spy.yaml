@@ -1,0 +1,77 @@
+### Persisted environmental issue report submitted by a resident.
+class: EnvironmentalIssue
+table: environmental_issue
+fields:
+  ### Human-readable unique complaint reference ID (e.g. ECO-2026-000001).
+  complaintId: String
+  ### Authenticated resident ID from the neighbor table.
+  userId: int, relation(parent=neighbor, onDelete=Restrict)
+  ### Client-generated idempotency key to prevent duplicate submissions.
+  clientRequestId: String
+  ### Concise title describing the environmental problem.
+  issueName: String
+  ### Selected environmental issue category.
+  category: IssueCategory
+  ### Detailed description provided by the resident.
+  description: String
+  ### Priority level assigned to the issue.
+  priority: IssuePriority
+  ### Priority originally suggested for the issue category.
+  suggestedPriority: IssuePriority
+  ### Active latitude associated with the issue report.
+  latitude: double
+  ### Active longitude associated with the issue report.
+  longitude: double
+  ### GPS horizontal accuracy in meters at capture time.
+  locationAccuracy: double
+  ### Timestamp when GPS coordinates were captured on the device.
+  locationCapturedAt: DateTime
+  ### Preserved original GPS latitude even if administrative address is corrected.
+  originalLatitude: double
+  ### Preserved original GPS longitude even if administrative address is corrected.
+  originalLongitude: double
+  ### Village or locality name.
+  village: String
+  ### Mandal, taluk, or sub-district name.
+  mandal: String
+  ### District name.
+  district: String
+  ### State name.
+  state: String
+  ### Postal PIN code.
+  pinCode: String
+  ### Nearby street or formatted address.
+  nearbyAddress: String
+  ### Optional nearby landmark provided by the resident.
+  landmark: String?
+  ### Whether the resident manually corrected the reverse-geocoded location.
+  locationManuallyCorrected: bool
+  ### Public URL of the primary evidence photograph.
+  photoUrl: String
+  ### Storage path of the primary photograph in Serverpod storage.
+  photoStoragePath: String
+  ### Current lifecycle status of the complaint.
+  status: EnvironmentalIssueStatus
+  ### Optional target resolution timestamp based on issue category SLA.
+  slaDueAt: DateTime?
+  ### Timestamp when resolution evidence was submitted.
+  resolvedAt: DateTime?
+  ### Timestamp when resolution was confirmed resolved/verified.
+  verifiedAt: DateTime?
+  ### Timestamp when the complaint was closed.
+  closedAt: DateTime?
+  ### Timestamp when the issue was created.
+  createdAt: DateTime
+  ### Timestamp when the issue was last updated.
+  updatedAt: DateTime
+indexes:
+  env_issue_complaint_id_idx:
+    fields: complaintId
+    unique: true
+  env_issue_idempotency_idx:
+    fields: userId, clientRequestId
+    unique: true
+  env_issue_user_idx:
+    fields: userId
+  env_issue_status_idx:
+    fields: status

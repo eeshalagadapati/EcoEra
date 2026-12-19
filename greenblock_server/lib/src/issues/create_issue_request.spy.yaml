@@ -1,0 +1,25 @@
+### Payload submitted by an authenticated resident to create an issue.
+class: CreateIssueRequest
+fields:
+  clientRequestId: String
+  issueName: String
+  category: IssueCategory
+  description: String
+  requestedPriority: IssuePriority
+  latitude: double
+  longitude: double
+  originalLatitude: double
+  originalLongitude: double
+  locationAccuracy: double
+  locationCapturedAt: DateTime
+  village: String
+  mandal: String
+  district: String
+  state: String
+  pinCode: String
+  nearbyAddress: String
+  landmark: String?
+  locationManuallyCorrected: bool
+  photoStoragePath: String
+  photoByteSize: int
+  photoMimeType: String

@@ -1,0 +1,6 @@
+### Upload authorization details for uploading an issue photograph.
+class: UploadPreparationResult
+fields:
+  storagePath: String
+  uploadDescription: String
+  publicUrl: String
