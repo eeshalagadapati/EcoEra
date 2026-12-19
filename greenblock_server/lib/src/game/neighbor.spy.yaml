@@ -1,0 +1,22 @@
+### A participating resident in the neighbourhood sustainability game.
+class: Neighbor
+table: neighbor
+fields:
+  ### Stable unique handle for lookup and seeding.
+  handle: String
+  ### Display name shown on the leaderboard.
+  displayName: String
+  ### Street or block label inside the neighbourhood.
+  street: String
+  ### Authoritative total points saved by the backend.
+  totalPoints: int
+  ### Total number of completed missions.
+  missionsCompleted: int
+  ### Hex color string used for the resident avatar badge.
+  avatarColorHex: String
+  ### When the resident joined the neighbourhood challenge.
+  joinedAt: DateTime
+indexes:
+  neighbor_handle_idx:
+    fields: handle
+    unique: true

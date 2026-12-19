@@ -1,0 +1,20 @@
+### Record of a resident completing a sustainability mission.
+class: MissionCompletion
+table: mission_completion
+fields:
+  ### ID of the completed mission.
+  missionId: int
+  ### ID of the resident who completed the mission.
+  neighborId: int
+  ### Authoritative points awarded when the mission was completed.
+  pointsAwarded: int
+  ### Estimated CO2e saved recorded at completion time.
+  co2SavedKg: double
+  ### Optional short note added by the resident.
+  note: String?
+  ### Timestamp when completion was saved.
+  completedAt: DateTime
+indexes:
+  completion_mission_neighbor_idx:
+    fields: neighborId, missionId
+    unique: true

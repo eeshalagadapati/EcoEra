@@ -1,0 +1,8 @@
+### Recent neighbourhood completion entry for the activity feed.
+class: ActivityEntry
+fields:
+  neighborName: String
+  missionTitle: String
+  pointsAwarded: int
+  completedAt: DateTime
+  avatarColorHex: String

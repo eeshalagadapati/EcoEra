@@ -1,0 +1,11 @@
+### Complete snapshot of the neighbourhood game state.
+class: NeighborhoodSnapshot
+fields:
+  activeNeighbor: Neighbor
+  missions: List<MissionStatus>
+  leaderboard: List<Neighbor>
+  totalPoints: int
+  goalPoints: int
+  totalMissionsCompleted: int
+  totalCo2SavedKg: double
+  recentActivity: List<ActivityEntry>

@@ -1,0 +1,7 @@
+### Mission combined with completion state for the active resident.
+class: MissionStatus
+fields:
+  mission: Mission
+  isCompleted: bool
+  completedAt: DateTime?
+  completionCount: int

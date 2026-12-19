@@ -1,0 +1,24 @@
+### A neighbourhood sustainability mission that players can complete for points.
+class: Mission
+table: mission
+fields:
+  ### Stable unique identifier used for idempotent seeding.
+  slug: String
+  ### Short action-oriented mission title.
+  title: String
+  ### Practical description of the sustainability action.
+  description: String
+  ### Category tag such as Waste, Energy, Transport, Water, or Community.
+  category: String
+  ### Points awarded by the backend when completed.
+  points: int
+  ### Semantic icon key mapped by the Flutter client.
+  iconKey: String
+  ### Estimated kilograms of CO2e saved per completion.
+  co2SavedKg: double
+  ### Whether this mission is currently available in the active list.
+  isActive: bool
+indexes:
+  mission_slug_idx:
+    fields: slug
+    unique: true

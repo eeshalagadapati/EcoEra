@@ -1,0 +1,7 @@
+### Result returned after attempting to mark a mission complete.
+class: CompleteMissionResult
+fields:
+  alreadyCompleted: bool
+  pointsAwarded: int
+  updatedNeighbor: Neighbor
+  snapshot: NeighborhoodSnapshot
