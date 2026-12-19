@@ -1,0 +1,28 @@
+### Static catalog definition for an earnable sustainability badge.
+class: BadgeDefinition
+table: badge_definition
+fields:
+  ### Stable unique key used by award logic and idempotent seeding.
+  badgeKey: String
+  ### Human-readable badge title.
+  name: String
+  ### Description explaining how to earn the badge.
+  description: String
+  ### Criteria rule family (e.g. verified_actions_count, streak_days, points_total, issues_resolved).
+  criteriaType: String
+  ### Numeric threshold required to earn the badge.
+  criteriaThreshold: int
+  ### Optional JSON metadata for additional rule parameters.
+  criteriaMetadataJson: String?
+  ### Semantic icon key mapped by the Flutter client.
+  iconKey: String
+  ### Whether this badge is currently earnable.
+  isActive: bool
+  ### Creation timestamp (UTC).
+  createdAt: DateTime
+  ### Last update timestamp (UTC).
+  updatedAt: DateTime
+indexes:
+  badge_definition_key_idx:
+    fields: badgeKey
+    unique: true

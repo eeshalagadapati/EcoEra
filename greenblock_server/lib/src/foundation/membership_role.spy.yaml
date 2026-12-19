@@ -1,0 +1,7 @@
+### Role held by a user within their neighbourhood.
+enum: MembershipRole
+serialized: byName
+values:
+  - member
+  - steward
+  - moderator

@@ -1,0 +1,41 @@
+### Submitted sustainability action awaiting or completing verification.
+class: ActionRecord
+table: action_record
+fields:
+  ### Resident who performed the action.
+  userId: int, relation(parent=user_profile, onDelete=Restrict)
+  ### Neighbourhood credited when the action is verified.
+  neighborhoodId: int, relation(parent=neighborhood, onDelete=Restrict)
+  ### Action type key (e.g. waste_segregation, litter_cleanup, tree_planting, cycling_commute).
+  actionType: String
+  ### Optional link to an existing mission catalog row.
+  missionId: int?, relation(parent=mission, onDelete=SetNull)
+  ### Optional link to a civic issue report.
+  issueReportId: int?, relation(parent=issue_report, onDelete=SetNull)
+  ### Optional reference to a future Events module identifier.
+  eventRef: String?
+  ### Optional object-storage key or URL for proof photo (never raw bytes).
+  photoRef: String?
+  ### Optional WGS84 latitude coordinate.
+  latitude: double?
+  ### Optional WGS84 longitude coordinate.
+  longitude: double?
+  ### Optional resident reflection note.
+  note: String?
+  ### Submission timestamp (UTC).
+  submittedAt: DateTime
+  ### Verification status (separate from IssueStatus).
+  verificationStatus: ActionVerificationStatus
+  ### Timestamp when verification decision was recorded (UTC).
+  verifiedAt: DateTime?
+  ### Identifier of the moderator or backend verifier.
+  verifiedBy: String?
+  ### Optional reason when verificationStatus is rejected.
+  rejectionReason: String?
+indexes:
+  action_record_user_date_type_idx:
+    fields: userId, submittedAt, actionType
+  action_record_neighborhood_status_date_idx:
+    fields: neighborhoodId, verificationStatus, submittedAt
+  action_record_issue_idx:
+    fields: issueReportId

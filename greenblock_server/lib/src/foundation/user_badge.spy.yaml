@@ -1,0 +1,19 @@
+### Record of a badge awarded to a user.
+### Unique constraint on (userId, badgeDefinitionId) prevents duplicate awards.
+class: UserBadge
+table: user_badge
+fields:
+  ### User who earned the badge.
+  userId: int, relation(parent=user_profile, onDelete=Cascade)
+  ### Badge definition that was earned.
+  badgeDefinitionId: int, relation(parent=badge_definition, onDelete=Restrict)
+  ### Optional qualifying action record that triggered the award.
+  sourceActionRecordId: int?, relation(parent=action_record, onDelete=SetNull)
+  ### Timestamp when the badge was awarded (UTC).
+  awardedAt: DateTime
+indexes:
+  user_badge_unique_idx:
+    fields: userId, badgeDefinitionId
+    unique: true
+  user_badge_user_date_idx:
+    fields: userId, awardedAt

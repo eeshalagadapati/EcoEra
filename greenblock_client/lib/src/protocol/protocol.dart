@@ -12,6 +12,19 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'foundation/action_record.dart' as _i6d5i2yz;
+import 'foundation/action_verification_status.dart' as _ib4g5j8p;
+import 'foundation/badge_definition.dart' as _i614tijk;
+import 'foundation/issue_report.dart' as _ig2msjeh;
+import 'foundation/issue_status.dart' as _idno76na;
+import 'foundation/membership.dart' as _i7y3a9kc;
+import 'foundation/membership_role.dart' as _iiikq33e;
+import 'foundation/neighborhood.dart' as _iai2xhi6;
+import 'foundation/neighborhood_score_snapshot.dart' as _i1mri9cb;
+import 'foundation/points_ledger_entry.dart' as _iawc64f4;
+import 'foundation/streak_state.dart' as _iv4gabwh;
+import 'foundation/user_badge.dart' as _i0dqch2f;
+import 'foundation/user_profile.dart' as _itcz1dcl;
 import 'game/activity_entry.dart' as _ianuvd3r;
 import 'game/complete_mission_result.dart' as _i11lw1eh;
 import 'game/mission.dart' as _idnag595;
@@ -19,6 +32,19 @@ import 'game/mission_completion.dart' as _i7er8bvr;
 import 'game/mission_status.dart' as _ir61fo3o;
 import 'game/neighbor.dart' as _idy4bvyi;
 import 'game/neighborhood_snapshot.dart' as _inaot9ja;
+export 'foundation/action_record.dart';
+export 'foundation/action_verification_status.dart';
+export 'foundation/badge_definition.dart';
+export 'foundation/issue_report.dart';
+export 'foundation/issue_status.dart';
+export 'foundation/membership.dart';
+export 'foundation/membership_role.dart';
+export 'foundation/neighborhood.dart';
+export 'foundation/neighborhood_score_snapshot.dart';
+export 'foundation/points_ledger_entry.dart';
+export 'foundation/streak_state.dart';
+export 'foundation/user_badge.dart';
+export 'foundation/user_profile.dart';
 export 'game/activity_entry.dart';
 export 'game/complete_mission_result.dart';
 export 'game/mission.dart';
@@ -41,6 +67,19 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_i6d5i2yz.ActionRecord>,
+          _isc.getType<_ib4g5j8p.ActionVerificationStatus>,
+          _isc.getType<_i614tijk.BadgeDefinition>,
+          _isc.getType<_ig2msjeh.IssueReport>,
+          _isc.getType<_idno76na.IssueStatus>,
+          _isc.getType<_i7y3a9kc.Membership>,
+          _isc.getType<_iiikq33e.MembershipRole>,
+          _isc.getType<_iai2xhi6.Neighborhood>,
+          _isc.getType<_i1mri9cb.NeighborhoodScoreSnapshot>,
+          _isc.getType<_iawc64f4.PointsLedgerEntry>,
+          _isc.getType<_iv4gabwh.StreakState>,
+          _isc.getType<_i0dqch2f.UserBadge>,
+          _isc.getType<_itcz1dcl.UserProfile>,
           _isc.getType<_ianuvd3r.ActivityEntry>,
           _isc.getType<_i11lw1eh.CompleteMissionResult>,
           _isc.getType<_idnag595.Mission>,
@@ -48,6 +87,19 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir61fo3o.MissionStatus>,
           _isc.getType<_idy4bvyi.Neighbor>,
           _isc.getType<_inaot9ja.NeighborhoodSnapshot>,
+          _isc.getType<_i6d5i2yz.ActionRecord?>,
+          _isc.getType<_ib4g5j8p.ActionVerificationStatus?>,
+          _isc.getType<_i614tijk.BadgeDefinition?>,
+          _isc.getType<_ig2msjeh.IssueReport?>,
+          _isc.getType<_idno76na.IssueStatus?>,
+          _isc.getType<_i7y3a9kc.Membership?>,
+          _isc.getType<_iiikq33e.MembershipRole?>,
+          _isc.getType<_iai2xhi6.Neighborhood?>,
+          _isc.getType<_i1mri9cb.NeighborhoodScoreSnapshot?>,
+          _isc.getType<_iawc64f4.PointsLedgerEntry?>,
+          _isc.getType<_iv4gabwh.StreakState?>,
+          _isc.getType<_i0dqch2f.UserBadge?>,
+          _isc.getType<_itcz1dcl.UserProfile?>,
           _isc.getType<_ianuvd3r.ActivityEntry?>,
           _isc.getType<_i11lw1eh.CompleteMissionResult?>,
           _isc.getType<_idnag595.Mission?>,
@@ -61,6 +113,19 @@ class Protocol extends _isc.SerializationManager
         ],
         modules: const [],
         classNames: const [
+          'ActionRecord',
+          'ActionVerificationStatus',
+          'BadgeDefinition',
+          'IssueReport',
+          'IssueStatus',
+          'Membership',
+          'MembershipRole',
+          'Neighborhood',
+          'NeighborhoodScoreSnapshot',
+          'PointsLedgerEntry',
+          'StreakState',
+          'UserBadge',
+          'UserProfile',
           'ActivityEntry',
           'CompleteMissionResult',
           'Mission',
@@ -95,6 +160,45 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _i6d5i2yz.ActionRecord) {
+      return _i6d5i2yz.ActionRecord.fromJson(data) as T;
+    }
+    if (t == _ib4g5j8p.ActionVerificationStatus) {
+      return _ib4g5j8p.ActionVerificationStatus.fromJson(data) as T;
+    }
+    if (t == _i614tijk.BadgeDefinition) {
+      return _i614tijk.BadgeDefinition.fromJson(data) as T;
+    }
+    if (t == _ig2msjeh.IssueReport) {
+      return _ig2msjeh.IssueReport.fromJson(data) as T;
+    }
+    if (t == _idno76na.IssueStatus) {
+      return _idno76na.IssueStatus.fromJson(data) as T;
+    }
+    if (t == _i7y3a9kc.Membership) {
+      return _i7y3a9kc.Membership.fromJson(data) as T;
+    }
+    if (t == _iiikq33e.MembershipRole) {
+      return _iiikq33e.MembershipRole.fromJson(data) as T;
+    }
+    if (t == _iai2xhi6.Neighborhood) {
+      return _iai2xhi6.Neighborhood.fromJson(data) as T;
+    }
+    if (t == _i1mri9cb.NeighborhoodScoreSnapshot) {
+      return _i1mri9cb.NeighborhoodScoreSnapshot.fromJson(data) as T;
+    }
+    if (t == _iawc64f4.PointsLedgerEntry) {
+      return _iawc64f4.PointsLedgerEntry.fromJson(data) as T;
+    }
+    if (t == _iv4gabwh.StreakState) {
+      return _iv4gabwh.StreakState.fromJson(data) as T;
+    }
+    if (t == _i0dqch2f.UserBadge) {
+      return _i0dqch2f.UserBadge.fromJson(data) as T;
+    }
+    if (t == _itcz1dcl.UserProfile) {
+      return _itcz1dcl.UserProfile.fromJson(data) as T;
+    }
     if (t == _ianuvd3r.ActivityEntry) {
       return _ianuvd3r.ActivityEntry.fromJson(data) as T;
     }
@@ -115,6 +219,54 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _inaot9ja.NeighborhoodSnapshot) {
       return _inaot9ja.NeighborhoodSnapshot.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_i6d5i2yz.ActionRecord?>()) {
+      return (data != null ? _i6d5i2yz.ActionRecord.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ib4g5j8p.ActionVerificationStatus?>()) {
+      return (data != null
+              ? _ib4g5j8p.ActionVerificationStatus.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_i614tijk.BadgeDefinition?>()) {
+      return (data != null ? _i614tijk.BadgeDefinition.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ig2msjeh.IssueReport?>()) {
+      return (data != null ? _ig2msjeh.IssueReport.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_idno76na.IssueStatus?>()) {
+      return (data != null ? _idno76na.IssueStatus.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i7y3a9kc.Membership?>()) {
+      return (data != null ? _i7y3a9kc.Membership.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iiikq33e.MembershipRole?>()) {
+      return (data != null ? _iiikq33e.MembershipRole.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iai2xhi6.Neighborhood?>()) {
+      return (data != null ? _iai2xhi6.Neighborhood.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i1mri9cb.NeighborhoodScoreSnapshot?>()) {
+      return (data != null
+              ? _i1mri9cb.NeighborhoodScoreSnapshot.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iawc64f4.PointsLedgerEntry?>()) {
+      return (data != null ? _iawc64f4.PointsLedgerEntry.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iv4gabwh.StreakState?>()) {
+      return (data != null ? _iv4gabwh.StreakState.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i0dqch2f.UserBadge?>()) {
+      return (data != null ? _i0dqch2f.UserBadge.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_itcz1dcl.UserProfile?>()) {
+      return (data != null ? _itcz1dcl.UserProfile.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_ianuvd3r.ActivityEntry?>()) {
       return (data != null ? _ianuvd3r.ActivityEntry.fromJson(data) : null)
@@ -169,6 +321,19 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _i6d5i2yz.ActionRecord => 'ActionRecord',
+      _ib4g5j8p.ActionVerificationStatus => 'ActionVerificationStatus',
+      _i614tijk.BadgeDefinition => 'BadgeDefinition',
+      _ig2msjeh.IssueReport => 'IssueReport',
+      _idno76na.IssueStatus => 'IssueStatus',
+      _i7y3a9kc.Membership => 'Membership',
+      _iiikq33e.MembershipRole => 'MembershipRole',
+      _iai2xhi6.Neighborhood => 'Neighborhood',
+      _i1mri9cb.NeighborhoodScoreSnapshot => 'NeighborhoodScoreSnapshot',
+      _iawc64f4.PointsLedgerEntry => 'PointsLedgerEntry',
+      _iv4gabwh.StreakState => 'StreakState',
+      _i0dqch2f.UserBadge => 'UserBadge',
+      _itcz1dcl.UserProfile => 'UserProfile',
       _ianuvd3r.ActivityEntry => 'ActivityEntry',
       _i11lw1eh.CompleteMissionResult => 'CompleteMissionResult',
       _idnag595.Mission => 'Mission',
@@ -190,6 +355,32 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _i6d5i2yz.ActionRecord():
+        return 'ActionRecord';
+      case _ib4g5j8p.ActionVerificationStatus():
+        return 'ActionVerificationStatus';
+      case _i614tijk.BadgeDefinition():
+        return 'BadgeDefinition';
+      case _ig2msjeh.IssueReport():
+        return 'IssueReport';
+      case _idno76na.IssueStatus():
+        return 'IssueStatus';
+      case _i7y3a9kc.Membership():
+        return 'Membership';
+      case _iiikq33e.MembershipRole():
+        return 'MembershipRole';
+      case _iai2xhi6.Neighborhood():
+        return 'Neighborhood';
+      case _i1mri9cb.NeighborhoodScoreSnapshot():
+        return 'NeighborhoodScoreSnapshot';
+      case _iawc64f4.PointsLedgerEntry():
+        return 'PointsLedgerEntry';
+      case _iv4gabwh.StreakState():
+        return 'StreakState';
+      case _i0dqch2f.UserBadge():
+        return 'UserBadge';
+      case _itcz1dcl.UserProfile():
+        return 'UserProfile';
       case _ianuvd3r.ActivityEntry():
         return 'ActivityEntry';
       case _i11lw1eh.CompleteMissionResult():
@@ -213,6 +404,45 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'ActionRecord') {
+      return deserialize<_i6d5i2yz.ActionRecord>(data['data']);
+    }
+    if (dataClassName == 'ActionVerificationStatus') {
+      return deserialize<_ib4g5j8p.ActionVerificationStatus>(data['data']);
+    }
+    if (dataClassName == 'BadgeDefinition') {
+      return deserialize<_i614tijk.BadgeDefinition>(data['data']);
+    }
+    if (dataClassName == 'IssueReport') {
+      return deserialize<_ig2msjeh.IssueReport>(data['data']);
+    }
+    if (dataClassName == 'IssueStatus') {
+      return deserialize<_idno76na.IssueStatus>(data['data']);
+    }
+    if (dataClassName == 'Membership') {
+      return deserialize<_i7y3a9kc.Membership>(data['data']);
+    }
+    if (dataClassName == 'MembershipRole') {
+      return deserialize<_iiikq33e.MembershipRole>(data['data']);
+    }
+    if (dataClassName == 'Neighborhood') {
+      return deserialize<_iai2xhi6.Neighborhood>(data['data']);
+    }
+    if (dataClassName == 'NeighborhoodScoreSnapshot') {
+      return deserialize<_i1mri9cb.NeighborhoodScoreSnapshot>(data['data']);
+    }
+    if (dataClassName == 'PointsLedgerEntry') {
+      return deserialize<_iawc64f4.PointsLedgerEntry>(data['data']);
+    }
+    if (dataClassName == 'StreakState') {
+      return deserialize<_iv4gabwh.StreakState>(data['data']);
+    }
+    if (dataClassName == 'UserBadge') {
+      return deserialize<_i0dqch2f.UserBadge>(data['data']);
+    }
+    if (dataClassName == 'UserProfile') {
+      return deserialize<_itcz1dcl.UserProfile>(data['data']);
     }
     if (dataClassName == 'ActivityEntry') {
       return deserialize<_ianuvd3r.ActivityEntry>(data['data']);

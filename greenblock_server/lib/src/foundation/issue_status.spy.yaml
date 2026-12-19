@@ -1,0 +1,8 @@
+### Lifecycle status of a neighbourhood civic issue report.
+enum: IssueStatus
+serialized: byName
+values:
+  - reported
+  - assigned
+  - inProgress
+  - resolved

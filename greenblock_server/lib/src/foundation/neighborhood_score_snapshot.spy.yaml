@@ -1,0 +1,33 @@
+### Cached civic score snapshot for a neighbourhood and reporting period.
+### Leaderboard rank is intentionally NOT stored here; calculate it at query time from scores or ledger totals.
+class: NeighborhoodScoreSnapshot
+table: neighborhood_score_snapshot
+fields:
+  ### Neighbourhood being scored.
+  neighborhoodId: int, relation(parent=neighborhood, onDelete=Cascade)
+  ### Canonical UTC period identifier (e.g. 2026-W51, 2026-12, all-time).
+  periodKey: String
+  ### Inclusive period start timestamp (UTC).
+  periodStartUtc: DateTime
+  ### Exclusive period end timestamp (UTC).
+  periodEndUtc: DateTime
+  ### Calculated composite civic score value for this period.
+  scoreValue: int
+  ### Component total: sum of points_ledger_entry.pointsAwarded inside the period.
+  totalLedgerPoints: int
+  ### Component total: count of verified actions inside the period.
+  verifiedActionsCount: int
+  ### Component total: count of resolved issue reports inside the period.
+  resolvedIssuesCount: int
+  ### Component total: distinct active users contributing inside the period.
+  activeResidentsCount: int
+  ### JSON breakdown describing weights and sub-scores explaining scoreValue.
+  componentBreakdownJson: String
+  ### Timestamp when this snapshot was calculated (UTC).
+  calculatedAt: DateTime
+indexes:
+  score_snapshot_neighborhood_period_unique_idx:
+    fields: neighborhoodId, periodKey
+    unique: true
+  score_snapshot_period_score_idx:
+    fields: periodKey, scoreValue

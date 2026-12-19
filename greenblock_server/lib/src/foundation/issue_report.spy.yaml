@@ -1,0 +1,35 @@
+### Civic or environmental issue reported by a resident.
+class: IssueReport
+table: issue_report
+fields:
+  ### Resident who submitted this issue report.
+  reporterUserId: int, relation(parent=user_profile, onDelete=Restrict)
+  ### Neighbourhood where the issue is located.
+  neighborhoodId: int, relation(parent=neighborhood, onDelete=Restrict)
+  ### Issue category (e.g. waste, drainage, lighting, greenery, road).
+  category: String
+  ### Short summary title.
+  title: String
+  ### Detailed description of the issue.
+  description: String
+  ### Optional object-storage key or URL for the issue photo (never raw bytes).
+  photoRef: String?
+  ### WGS84 latitude coordinate.
+  latitude: double
+  ### WGS84 longitude coordinate.
+  longitude: double
+  ### Civic resolution status (separate from action verification status).
+  status: IssueStatus
+  ### Optional responsible municipal or community body assigned to resolve it.
+  assignedBody: String?
+  ### Submission timestamp (UTC).
+  createdAt: DateTime
+  ### Last status or detail update timestamp (UTC).
+  updatedAt: DateTime
+  ### Optional timestamp when status became resolved (UTC).
+  resolvedAt: DateTime?
+indexes:
+  issue_report_neighborhood_status_date_idx:
+    fields: neighborhoodId, status, createdAt
+  issue_report_reporter_date_idx:
+    fields: reporterUserId, createdAt
