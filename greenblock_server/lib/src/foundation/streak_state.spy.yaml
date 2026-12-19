@@ -1,0 +1,23 @@
+### Current and longest streak counters per user and action type.
+### All qualifying dates are normalized to UTC midnight (YYYY-MM-DDT00:00:00Z).
+class: StreakState
+table: streak_state
+fields:
+  ### User owning this streak counter.
+  userId: int, relation(parent=user_profile, onDelete=Cascade)
+  ### Action type key (or 'any' for an overall sustainability streak).
+  actionType: String
+  ### Current consecutive qualifying days.
+  currentStreak: int
+  ### Historical longest consecutive qualifying days.
+  longestStreak: int
+  ### Most recent qualifying calendar date normalized to UTC midnight.
+  lastQualifyingDateUtc: DateTime?
+  ### Last update timestamp (UTC).
+  updatedAt: DateTime
+indexes:
+  streak_state_user_action_unique_idx:
+    fields: userId, actionType
+    unique: true
+  streak_state_user_updated_idx:
+    fields: userId, updatedAt

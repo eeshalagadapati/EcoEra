@@ -1,0 +1,8 @@
+### Verification status of a submitted sustainability action record.
+### Kept intentionally separate from IssueStatus.
+enum: ActionVerificationStatus
+serialized: byName
+values:
+  - pending
+  - verified
+  - rejected

@@ -1,0 +1,21 @@
+### Application profile linked to the external or Serverpod auth user ID.
+### Never store passwords or credential hashes in this table.
+class: UserProfile
+table: user_profile
+fields:
+  ### Stable user identifier from the authentication system (e.g. session.authenticated.userIdentifier).
+  authUserId: String
+  ### Public display name shown across reports, actions, and leaderboards.
+  displayName: String
+  ### Optional object-storage key or URL for the user's avatar image (never raw bytes).
+  avatarRef: String?
+  ### Optional short profile bio.
+  bio: String?
+  ### Creation timestamp (UTC).
+  createdAt: DateTime
+  ### Last update timestamp (UTC).
+  updatedAt: DateTime
+indexes:
+  user_profile_auth_user_idx:
+    fields: authUserId
+    unique: true

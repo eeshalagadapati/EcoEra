@@ -1,0 +1,23 @@
+### Authoritative user-to-neighbourhood membership.
+### Unique constraint on userId enforces at most one active neighbourhood per user.
+class: Membership
+table: membership
+fields:
+  ### Owning user profile.
+  userId: int, relation(parent=user_profile, onDelete=Cascade)
+  ### Active neighbourhood the user belongs to.
+  neighborhoodId: int, relation(parent=neighborhood, onDelete=Restrict)
+  ### Role inside the neighbourhood.
+  role: MembershipRole
+  ### Whether this membership is active.
+  isActive: bool
+  ### Timestamp when the user joined this neighbourhood (UTC).
+  joinedAt: DateTime
+  ### Last update timestamp (UTC).
+  updatedAt: DateTime
+indexes:
+  membership_user_unique_idx:
+    fields: userId
+    unique: true
+  membership_neighborhood_active_idx:
+    fields: neighborhoodId, isActive

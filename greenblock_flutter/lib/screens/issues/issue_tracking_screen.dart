@@ -27,7 +27,9 @@ class _IssueTrackingScreenState extends State<IssueTrackingScreen> {
   bool _isLoading = true;
   String? _errorMessage;
 
-  static const List<({EnvironmentalIssueStatus status, String label, String subtitle})>
+  static const List<
+    ({EnvironmentalIssueStatus status, String label, String subtitle})
+  >
   _expectedStages = [
     (
       status: EnvironmentalIssueStatus.reported,

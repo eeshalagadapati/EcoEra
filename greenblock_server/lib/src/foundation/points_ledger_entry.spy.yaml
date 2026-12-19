@@ -1,0 +1,32 @@
+### Immutable points ledger transaction awarded by the backend.
+### Never store points only as a mutable total, and never accept writes from Flutter directly.
+class: PointsLedgerEntry
+table: points_ledger_entry
+fields:
+  ### Resident receiving or being adjusted for points.
+  userId: int, relation(parent=user_profile, onDelete=Restrict)
+  ### Neighbourhood credited for this ledger transaction.
+  neighborhoodId: int, relation(parent=neighborhood, onDelete=Restrict)
+  ### Qualifying source action record.
+  actionRecordId: int, relation(parent=action_record, onDelete=Restrict)
+  ### Transaction reason type (e.g. action_verified, streak_bonus, reversal).
+  reasonType: String
+  ### Signed integer points delta (positive for awards, negative only for reversals).
+  pointsAwarded: int
+  ### Unique idempotency key preventing duplicate awards (e.g. action_verified:<actionRecordId>).
+  idempotencyKey: String
+  ### Optional explanation note for auditing.
+  note: String?
+  ### Creation timestamp (UTC).
+  createdAt: DateTime
+indexes:
+  points_ledger_action_reason_unique_idx:
+    fields: actionRecordId, reasonType
+    unique: true
+  points_ledger_idempotency_unique_idx:
+    fields: idempotencyKey
+    unique: true
+  points_ledger_user_date_idx:
+    fields: userId, createdAt
+  points_ledger_neighborhood_date_idx:
+    fields: neighborhoodId, createdAt

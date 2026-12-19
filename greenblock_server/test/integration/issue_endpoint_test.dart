@@ -161,13 +161,17 @@ void main() {
           targetStatus: EnvironmentalIssueStatus.inProgress,
           notes: 'Cleanup work started.',
         );
-        final submittedRes = await endpoints.issue.updateEnvironmentalIssueStatus(
-          reviewerAuth,
-          issueId: created.issue.id!,
-          targetStatus: EnvironmentalIssueStatus.resolutionSubmitted,
-          notes: 'Bin cleared and area disinfected.',
+        final submittedRes = await endpoints.issue
+            .updateEnvironmentalIssueStatus(
+              reviewerAuth,
+              issueId: created.issue.id!,
+              targetStatus: EnvironmentalIssueStatus.resolutionSubmitted,
+              notes: 'Bin cleared and area disinfected.',
+            );
+        expect(
+          submittedRes.issue.status,
+          EnvironmentalIssueStatus.resolutionSubmitted,
         );
-        expect(submittedRes.issue.status, EnvironmentalIssueStatus.resolutionSubmitted);
         expect(submittedRes.issue.verifiedAt, isNull);
 
         // Non-verifier reviewer cannot mark resolved.

@@ -590,7 +590,9 @@ void main() {
   group('Issue Reporting UI Screens', () {
     final now = DateTime.utc(2026, 12, 19, 10, 30);
 
-    IssueDetail sampleDetail({EnvironmentalIssueStatus status = EnvironmentalIssueStatus.reported}) {
+    IssueDetail sampleDetail({
+      EnvironmentalIssueStatus status = EnvironmentalIssueStatus.reported,
+    }) {
       return IssueDetail(
         issue: EnvironmentalIssue(
           id: 42,

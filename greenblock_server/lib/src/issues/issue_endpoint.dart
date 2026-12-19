@@ -417,13 +417,16 @@ class IssueEndpoint extends Endpoint {
         session,
         issue.copyWith(
           status: targetStatus,
-          resolvedAt: targetStatus == EnvironmentalIssueStatus.resolutionSubmitted
+          resolvedAt:
+              targetStatus == EnvironmentalIssueStatus.resolutionSubmitted
               ? now
               : issue.resolvedAt,
           verifiedAt: targetStatus == EnvironmentalIssueStatus.resolved
               ? now
               : issue.verifiedAt,
-          closedAt: targetStatus == EnvironmentalIssueStatus.closed ? now : issue.closedAt,
+          closedAt: targetStatus == EnvironmentalIssueStatus.closed
+              ? now
+              : issue.closedAt,
           updatedAt: now,
         ),
         transaction: transaction,
@@ -476,7 +479,8 @@ class IssueEndpoint extends Endpoint {
         'all' || '' => true,
         'reported' => issue.status == EnvironmentalIssueStatus.reported,
         'acknowledged' => issue.status == EnvironmentalIssueStatus.acknowledged,
-        'in_progress' || 'inprogress' => issue.status == EnvironmentalIssueStatus.inProgress,
+        'in_progress' ||
+        'inprogress' => issue.status == EnvironmentalIssueStatus.inProgress,
         'resolved' =>
           issue.status == EnvironmentalIssueStatus.resolutionSubmitted ||
               issue.status == EnvironmentalIssueStatus.resolved ||
@@ -585,13 +589,21 @@ class IssueEndpoint extends Endpoint {
     );
   }
 
-  bool _isValidTransition(EnvironmentalIssueStatus from, EnvironmentalIssueStatus to) {
+  bool _isValidTransition(
+    EnvironmentalIssueStatus from,
+    EnvironmentalIssueStatus to,
+  ) {
     return switch (from) {
-      EnvironmentalIssueStatus.reported => to == EnvironmentalIssueStatus.acknowledged,
-      EnvironmentalIssueStatus.acknowledged => to == EnvironmentalIssueStatus.inProgress,
-      EnvironmentalIssueStatus.inProgress => to == EnvironmentalIssueStatus.resolutionSubmitted,
-      EnvironmentalIssueStatus.resolutionSubmitted => to == EnvironmentalIssueStatus.resolved,
-      EnvironmentalIssueStatus.resolved => to == EnvironmentalIssueStatus.closed,
+      EnvironmentalIssueStatus.reported =>
+        to == EnvironmentalIssueStatus.acknowledged,
+      EnvironmentalIssueStatus.acknowledged =>
+        to == EnvironmentalIssueStatus.inProgress,
+      EnvironmentalIssueStatus.inProgress =>
+        to == EnvironmentalIssueStatus.resolutionSubmitted,
+      EnvironmentalIssueStatus.resolutionSubmitted =>
+        to == EnvironmentalIssueStatus.resolved,
+      EnvironmentalIssueStatus.resolved =>
+        to == EnvironmentalIssueStatus.closed,
       EnvironmentalIssueStatus.closed => false,
     };
   }
@@ -601,7 +613,8 @@ class IssueEndpoint extends Endpoint {
       EnvironmentalIssueStatus.reported => 'Report Submitted',
       EnvironmentalIssueStatus.acknowledged => 'Complaint Acknowledged',
       EnvironmentalIssueStatus.inProgress => 'Work Started',
-      EnvironmentalIssueStatus.resolutionSubmitted => 'Resolution Evidence Submitted',
+      EnvironmentalIssueStatus.resolutionSubmitted =>
+        'Resolution Evidence Submitted',
       EnvironmentalIssueStatus.resolved => 'Issue Resolved',
       EnvironmentalIssueStatus.closed => 'Complaint Closed',
     };
