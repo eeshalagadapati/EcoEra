@@ -1,0 +1,13 @@
+### Supported environmental issue categories for reporting.
+enum: IssueCategory
+serialized: byName
+values:
+  - overflowingGarbageBins
+  - illegalGarbageDumping
+  - missedGarbageCollection
+  - roadsideLittering
+  - drainageAndWastewater
+  - plasticWasteAccumulation
+  - constructionWaste
+  - publicSanitation
+  - otherEnvironmentalIssues

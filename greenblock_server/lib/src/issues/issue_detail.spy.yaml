@@ -1,0 +1,7 @@
+### Full issue record paired with status updates and attachments.
+class: IssueDetail
+fields:
+  issue: EnvironmentalIssue
+  updates: List<IssueUpdate>
+  attachments: List<IssueAttachment>
+  isOverdue: bool

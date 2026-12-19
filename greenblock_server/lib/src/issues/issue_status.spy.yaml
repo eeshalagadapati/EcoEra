@@ -1,0 +1,10 @@
+### Lifecycle statuses of a reported environmental issue.
+enum: EnvironmentalIssueStatus
+serialized: byName
+values:
+  - reported
+  - acknowledged
+  - inProgress
+  - resolutionSubmitted
+  - resolved
+  - closed

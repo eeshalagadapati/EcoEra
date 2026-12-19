@@ -11,8 +11,16 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:greenblock_server/src/generated/issues/issue_category_info.dart'
+    as _ifneeazj;
+import 'package:greenblock_server/src/generated/issues/issue_detail.dart'
+    as _i7dn9jt7;
+import 'package:greenblock_server/src/generated/issues/issue_update.dart'
+    as _isonp668;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'auth/auth_session_result.dart' as _i9zpdl2u;
+import 'auth/resident_session.dart' as _isz5oyfj;
 import 'game/activity_entry.dart' as _ianuvd3r;
 import 'game/complete_mission_result.dart' as _i11lw1eh;
 import 'game/mission.dart' as _idnag595;
@@ -20,6 +28,20 @@ import 'game/mission_completion.dart' as _i7er8bvr;
 import 'game/mission_status.dart' as _ir61fo3o;
 import 'game/neighbor.dart' as _idy4bvyi;
 import 'game/neighborhood_snapshot.dart' as _inaot9ja;
+import 'issues/create_issue_request.dart' as _itcjp41a;
+import 'issues/environmental_issue.dart' as _izy8rc0i;
+import 'issues/issue_attachment.dart' as _ieawux3e;
+import 'issues/issue_category.dart' as _iqhg2ndo;
+import 'issues/issue_category_info.dart' as _igvev6wn;
+import 'issues/issue_detail.dart' as _i80yhykr;
+import 'issues/issue_exception.dart' as _i27ihrr3;
+import 'issues/issue_priority.dart' as _igu4171s;
+import 'issues/issue_status.dart' as _in4yqtgw;
+import 'issues/issue_update.dart' as _ixik5ob1;
+import 'issues/reverse_geocode_result.dart' as _ignv9bvf;
+import 'issues/upload_preparation_result.dart' as _it1jqxiu;
+export 'auth/auth_session_result.dart';
+export 'auth/resident_session.dart';
 export 'game/activity_entry.dart';
 export 'game/complete_mission_result.dart';
 export 'game/mission.dart';
@@ -27,6 +49,18 @@ export 'game/mission_completion.dart';
 export 'game/mission_status.dart';
 export 'game/neighbor.dart';
 export 'game/neighborhood_snapshot.dart';
+export 'issues/create_issue_request.dart';
+export 'issues/environmental_issue.dart';
+export 'issues/issue_attachment.dart';
+export 'issues/issue_category.dart';
+export 'issues/issue_category_info.dart';
+export 'issues/issue_detail.dart';
+export 'issues/issue_exception.dart';
+export 'issues/issue_priority.dart';
+export 'issues/issue_status.dart';
+export 'issues/issue_update.dart';
+export 'issues/reverse_geocode_result.dart';
+export 'issues/upload_preparation_result.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -41,6 +75,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_i9zpdl2u.AuthSessionResult>,
+          _is.getType<_isz5oyfj.ResidentSession>,
           _is.getType<_ianuvd3r.ActivityEntry>,
           _is.getType<_i11lw1eh.CompleteMissionResult>,
           _is.getType<_idnag595.Mission>,
@@ -48,6 +84,20 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ir61fo3o.MissionStatus>,
           _is.getType<_idy4bvyi.Neighbor>,
           _is.getType<_inaot9ja.NeighborhoodSnapshot>,
+          _is.getType<_itcjp41a.CreateIssueRequest>,
+          _is.getType<_izy8rc0i.EnvironmentalIssue>,
+          _is.getType<_ieawux3e.IssueAttachment>,
+          _is.getType<_iqhg2ndo.IssueCategory>,
+          _is.getType<_igvev6wn.IssueCategoryInfo>,
+          _is.getType<_i80yhykr.IssueDetail>,
+          _is.getType<_i27ihrr3.IssueException>,
+          _is.getType<_igu4171s.IssuePriority>,
+          _is.getType<_in4yqtgw.EnvironmentalIssueStatus>,
+          _is.getType<_ixik5ob1.IssueUpdate>,
+          _is.getType<_ignv9bvf.ReverseGeocodeResult>,
+          _is.getType<_it1jqxiu.UploadPreparationResult>,
+          _is.getType<_i9zpdl2u.AuthSessionResult?>,
+          _is.getType<_isz5oyfj.ResidentSession?>,
           _is.getType<_ianuvd3r.ActivityEntry?>,
           _is.getType<_i11lw1eh.CompleteMissionResult?>,
           _is.getType<_idnag595.Mission?>,
@@ -55,12 +105,31 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ir61fo3o.MissionStatus?>,
           _is.getType<_idy4bvyi.Neighbor?>,
           _is.getType<_inaot9ja.NeighborhoodSnapshot?>,
+          _is.getType<_itcjp41a.CreateIssueRequest?>,
+          _is.getType<_izy8rc0i.EnvironmentalIssue?>,
+          _is.getType<_ieawux3e.IssueAttachment?>,
+          _is.getType<_iqhg2ndo.IssueCategory?>,
+          _is.getType<_igvev6wn.IssueCategoryInfo?>,
+          _is.getType<_i80yhykr.IssueDetail?>,
+          _is.getType<_i27ihrr3.IssueException?>,
+          _is.getType<_igu4171s.IssuePriority?>,
+          _is.getType<_in4yqtgw.EnvironmentalIssueStatus?>,
+          _is.getType<_ixik5ob1.IssueUpdate?>,
+          _is.getType<_ignv9bvf.ReverseGeocodeResult?>,
+          _is.getType<_it1jqxiu.UploadPreparationResult?>,
           _is.getType<List<_ir61fo3o.MissionStatus>>,
           _is.getType<List<_idy4bvyi.Neighbor>>,
           _is.getType<List<_ianuvd3r.ActivityEntry>>,
+          _is.getType<List<_ixik5ob1.IssueUpdate>>,
+          _is.getType<List<_ieawux3e.IssueAttachment>>,
+          _is.getType<List<_ifneeazj.IssueCategoryInfo>>,
+          _is.getType<List<_i7dn9jt7.IssueDetail>>,
+          _is.getType<List<_isonp668.IssueUpdate>>,
         ],
         modules: const [_isp.Protocol.new],
         classNames: const [
+          'AuthSessionResult',
+          'ResidentSession',
           'ActivityEntry',
           'CompleteMissionResult',
           'Mission',
@@ -68,6 +137,18 @@ class Protocol extends _is.DatabaseSerializationManager
           'MissionStatus',
           'Neighbor',
           'NeighborhoodSnapshot',
+          'CreateIssueRequest',
+          'EnvironmentalIssue',
+          'IssueAttachment',
+          'IssueCategory',
+          'IssueCategoryInfo',
+          'IssueDetail',
+          'IssueException',
+          'IssuePriority',
+          'EnvironmentalIssueStatus',
+          'IssueUpdate',
+          'ReverseGeocodeResult',
+          'UploadPreparationResult',
         ],
       );
 
@@ -77,6 +158,472 @@ class Protocol extends _is.DatabaseSerializationManager
   ];
 
   static List<_isp.TableDefinition> get _ownTableDefinitions => [
+    _isp.TableDefinition(
+      name: 'environmental_issue',
+      dartName: 'EnvironmentalIssue',
+      schema: 'public',
+      module: 'greenblock',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'complaintId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'clientRequestId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'issueName',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'category',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:IssueCategory',
+        ),
+        _isp.ColumnDefinition(
+          name: 'description',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'priority',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:IssuePriority',
+        ),
+        _isp.ColumnDefinition(
+          name: 'suggestedPriority',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:IssuePriority',
+        ),
+        _isp.ColumnDefinition(
+          name: 'latitude',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'longitude',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'locationAccuracy',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'locationCapturedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'originalLatitude',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'originalLongitude',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'village',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'mandal',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'district',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'state',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pinCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nearbyAddress',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'landmark',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'locationManuallyCorrected',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'photoUrl',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'photoStoragePath',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:EnvironmentalIssueStatus',
+        ),
+        _isp.ColumnDefinition(
+          name: 'slaDueAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'resolvedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'verifiedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'closedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'environmental_issue_fk_0',
+          columns: ['userId'],
+          referenceTable: 'neighbor',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'env_issue_complaint_id_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'complaintId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'env_issue_idempotency_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'clientRequestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'env_issue_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'env_issue_status_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'status',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'issue_attachment',
+      dartName: 'IssueAttachment',
+      schema: 'public',
+      module: 'greenblock',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'issueId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'uploadedByUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'attachmentType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'storagePath',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'publicUrl',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'mimeType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'byteSize',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'capturedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'issue_attachment_fk_0',
+          columns: ['issueId'],
+          referenceTable: 'environmental_issue',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'issue_attachment_issue_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'issueId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'issue_update',
+      dartName: 'IssueUpdate',
+      schema: 'public',
+      module: 'greenblock',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'issueId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:EnvironmentalIssueStatus',
+        ),
+        _isp.ColumnDefinition(
+          name: 'title',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'notes',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actorUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actorRole',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actorLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'evidenceUrl',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'issue_update_fk_0',
+          columns: ['issueId'],
+          referenceTable: 'environmental_issue',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'issue_update_issue_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'issueId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
     _isp.TableDefinition(
       name: 'mission',
       dartName: 'Mission',
@@ -303,6 +850,81 @@ class Protocol extends _is.DatabaseSerializationManager
       ],
       managed: true,
     ),
+    _isp.TableDefinition(
+      name: 'resident_session',
+      dartName: 'ResidentSession',
+      schema: 'public',
+      module: 'greenblock',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tokenHash',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'neighborId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'role',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'resident_session_token_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tokenHash',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'resident_session_neighbor_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'neighborId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
   ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -329,6 +951,12 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _i9zpdl2u.AuthSessionResult) {
+      return _i9zpdl2u.AuthSessionResult.fromJson(data) as T;
+    }
+    if (t == _isz5oyfj.ResidentSession) {
+      return _isz5oyfj.ResidentSession.fromJson(data) as T;
+    }
     if (t == _ianuvd3r.ActivityEntry) {
       return _ianuvd3r.ActivityEntry.fromJson(data) as T;
     }
@@ -349,6 +977,50 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _inaot9ja.NeighborhoodSnapshot) {
       return _inaot9ja.NeighborhoodSnapshot.fromJson(data) as T;
+    }
+    if (t == _itcjp41a.CreateIssueRequest) {
+      return _itcjp41a.CreateIssueRequest.fromJson(data) as T;
+    }
+    if (t == _izy8rc0i.EnvironmentalIssue) {
+      return _izy8rc0i.EnvironmentalIssue.fromJson(data) as T;
+    }
+    if (t == _ieawux3e.IssueAttachment) {
+      return _ieawux3e.IssueAttachment.fromJson(data) as T;
+    }
+    if (t == _iqhg2ndo.IssueCategory) {
+      return _iqhg2ndo.IssueCategory.fromJson(data) as T;
+    }
+    if (t == _igvev6wn.IssueCategoryInfo) {
+      return _igvev6wn.IssueCategoryInfo.fromJson(data) as T;
+    }
+    if (t == _i80yhykr.IssueDetail) {
+      return _i80yhykr.IssueDetail.fromJson(data) as T;
+    }
+    if (t == _i27ihrr3.IssueException) {
+      return _i27ihrr3.IssueException.fromJson(data) as T;
+    }
+    if (t == _igu4171s.IssuePriority) {
+      return _igu4171s.IssuePriority.fromJson(data) as T;
+    }
+    if (t == _in4yqtgw.EnvironmentalIssueStatus) {
+      return _in4yqtgw.EnvironmentalIssueStatus.fromJson(data) as T;
+    }
+    if (t == _ixik5ob1.IssueUpdate) {
+      return _ixik5ob1.IssueUpdate.fromJson(data) as T;
+    }
+    if (t == _ignv9bvf.ReverseGeocodeResult) {
+      return _ignv9bvf.ReverseGeocodeResult.fromJson(data) as T;
+    }
+    if (t == _it1jqxiu.UploadPreparationResult) {
+      return _it1jqxiu.UploadPreparationResult.fromJson(data) as T;
+    }
+    if (t == _is.getType<_i9zpdl2u.AuthSessionResult?>()) {
+      return (data != null ? _i9zpdl2u.AuthSessionResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_isz5oyfj.ResidentSession?>()) {
+      return (data != null ? _isz5oyfj.ResidentSession.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_ianuvd3r.ActivityEntry?>()) {
       return (data != null ? _ianuvd3r.ActivityEntry.fromJson(data) : null)
@@ -380,6 +1052,58 @@ class Protocol extends _is.DatabaseSerializationManager
               : null)
           as T;
     }
+    if (t == _is.getType<_itcjp41a.CreateIssueRequest?>()) {
+      return (data != null ? _itcjp41a.CreateIssueRequest.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_izy8rc0i.EnvironmentalIssue?>()) {
+      return (data != null ? _izy8rc0i.EnvironmentalIssue.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ieawux3e.IssueAttachment?>()) {
+      return (data != null ? _ieawux3e.IssueAttachment.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iqhg2ndo.IssueCategory?>()) {
+      return (data != null ? _iqhg2ndo.IssueCategory.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_igvev6wn.IssueCategoryInfo?>()) {
+      return (data != null ? _igvev6wn.IssueCategoryInfo.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i80yhykr.IssueDetail?>()) {
+      return (data != null ? _i80yhykr.IssueDetail.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i27ihrr3.IssueException?>()) {
+      return (data != null ? _i27ihrr3.IssueException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_igu4171s.IssuePriority?>()) {
+      return (data != null ? _igu4171s.IssuePriority.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_in4yqtgw.EnvironmentalIssueStatus?>()) {
+      return (data != null
+              ? _in4yqtgw.EnvironmentalIssueStatus.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ixik5ob1.IssueUpdate?>()) {
+      return (data != null ? _ixik5ob1.IssueUpdate.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ignv9bvf.ReverseGeocodeResult?>()) {
+      return (data != null
+              ? _ignv9bvf.ReverseGeocodeResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_it1jqxiu.UploadPreparationResult?>()) {
+      return (data != null
+              ? _it1jqxiu.UploadPreparationResult.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == List<_ir61fo3o.MissionStatus>) {
       return (data as List)
               .map((e) => deserialize<_ir61fo3o.MissionStatus>(e))
@@ -398,6 +1122,36 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ixik5ob1.IssueUpdate>) {
+      return (data as List)
+              .map((e) => deserialize<_ixik5ob1.IssueUpdate>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ieawux3e.IssueAttachment>) {
+      return (data as List)
+              .map((e) => deserialize<_ieawux3e.IssueAttachment>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ifneeazj.IssueCategoryInfo>) {
+      return (data as List)
+              .map((e) => deserialize<_ifneeazj.IssueCategoryInfo>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i7dn9jt7.IssueDetail>) {
+      return (data as List)
+              .map((e) => deserialize<_i7dn9jt7.IssueDetail>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_isonp668.IssueUpdate>) {
+      return (data as List)
+              .map((e) => deserialize<_isonp668.IssueUpdate>(e))
+              .toList()
+          as T;
+    }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
       className: rawDataClassName,
@@ -413,6 +1167,8 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _i9zpdl2u.AuthSessionResult => 'AuthSessionResult',
+      _isz5oyfj.ResidentSession => 'ResidentSession',
       _ianuvd3r.ActivityEntry => 'ActivityEntry',
       _i11lw1eh.CompleteMissionResult => 'CompleteMissionResult',
       _idnag595.Mission => 'Mission',
@@ -420,6 +1176,18 @@ class Protocol extends _is.DatabaseSerializationManager
       _ir61fo3o.MissionStatus => 'MissionStatus',
       _idy4bvyi.Neighbor => 'Neighbor',
       _inaot9ja.NeighborhoodSnapshot => 'NeighborhoodSnapshot',
+      _itcjp41a.CreateIssueRequest => 'CreateIssueRequest',
+      _izy8rc0i.EnvironmentalIssue => 'EnvironmentalIssue',
+      _ieawux3e.IssueAttachment => 'IssueAttachment',
+      _iqhg2ndo.IssueCategory => 'IssueCategory',
+      _igvev6wn.IssueCategoryInfo => 'IssueCategoryInfo',
+      _i80yhykr.IssueDetail => 'IssueDetail',
+      _i27ihrr3.IssueException => 'IssueException',
+      _igu4171s.IssuePriority => 'IssuePriority',
+      _in4yqtgw.EnvironmentalIssueStatus => 'EnvironmentalIssueStatus',
+      _ixik5ob1.IssueUpdate => 'IssueUpdate',
+      _ignv9bvf.ReverseGeocodeResult => 'ReverseGeocodeResult',
+      _it1jqxiu.UploadPreparationResult => 'UploadPreparationResult',
       _ => null,
     };
   }
@@ -434,6 +1202,10 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _i9zpdl2u.AuthSessionResult():
+        return 'AuthSessionResult';
+      case _isz5oyfj.ResidentSession():
+        return 'ResidentSession';
       case _ianuvd3r.ActivityEntry():
         return 'ActivityEntry';
       case _i11lw1eh.CompleteMissionResult():
@@ -448,6 +1220,30 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'Neighbor';
       case _inaot9ja.NeighborhoodSnapshot():
         return 'NeighborhoodSnapshot';
+      case _itcjp41a.CreateIssueRequest():
+        return 'CreateIssueRequest';
+      case _izy8rc0i.EnvironmentalIssue():
+        return 'EnvironmentalIssue';
+      case _ieawux3e.IssueAttachment():
+        return 'IssueAttachment';
+      case _iqhg2ndo.IssueCategory():
+        return 'IssueCategory';
+      case _igvev6wn.IssueCategoryInfo():
+        return 'IssueCategoryInfo';
+      case _i80yhykr.IssueDetail():
+        return 'IssueDetail';
+      case _i27ihrr3.IssueException():
+        return 'IssueException';
+      case _igu4171s.IssuePriority():
+        return 'IssuePriority';
+      case _in4yqtgw.EnvironmentalIssueStatus():
+        return 'EnvironmentalIssueStatus';
+      case _ixik5ob1.IssueUpdate():
+        return 'IssueUpdate';
+      case _ignv9bvf.ReverseGeocodeResult():
+        return 'ReverseGeocodeResult';
+      case _it1jqxiu.UploadPreparationResult():
+        return 'UploadPreparationResult';
     }
     className = _isp.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -461,6 +1257,12 @@ class Protocol extends _is.DatabaseSerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'AuthSessionResult') {
+      return deserialize<_i9zpdl2u.AuthSessionResult>(data['data']);
+    }
+    if (dataClassName == 'ResidentSession') {
+      return deserialize<_isz5oyfj.ResidentSession>(data['data']);
     }
     if (dataClassName == 'ActivityEntry') {
       return deserialize<_ianuvd3r.ActivityEntry>(data['data']);
@@ -483,6 +1285,42 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'NeighborhoodSnapshot') {
       return deserialize<_inaot9ja.NeighborhoodSnapshot>(data['data']);
     }
+    if (dataClassName == 'CreateIssueRequest') {
+      return deserialize<_itcjp41a.CreateIssueRequest>(data['data']);
+    }
+    if (dataClassName == 'EnvironmentalIssue') {
+      return deserialize<_izy8rc0i.EnvironmentalIssue>(data['data']);
+    }
+    if (dataClassName == 'IssueAttachment') {
+      return deserialize<_ieawux3e.IssueAttachment>(data['data']);
+    }
+    if (dataClassName == 'IssueCategory') {
+      return deserialize<_iqhg2ndo.IssueCategory>(data['data']);
+    }
+    if (dataClassName == 'IssueCategoryInfo') {
+      return deserialize<_igvev6wn.IssueCategoryInfo>(data['data']);
+    }
+    if (dataClassName == 'IssueDetail') {
+      return deserialize<_i80yhykr.IssueDetail>(data['data']);
+    }
+    if (dataClassName == 'IssueException') {
+      return deserialize<_i27ihrr3.IssueException>(data['data']);
+    }
+    if (dataClassName == 'IssuePriority') {
+      return deserialize<_igu4171s.IssuePriority>(data['data']);
+    }
+    if (dataClassName == 'EnvironmentalIssueStatus') {
+      return deserialize<_in4yqtgw.EnvironmentalIssueStatus>(data['data']);
+    }
+    if (dataClassName == 'IssueUpdate') {
+      return deserialize<_ixik5ob1.IssueUpdate>(data['data']);
+    }
+    if (dataClassName == 'ReverseGeocodeResult') {
+      return deserialize<_ignv9bvf.ReverseGeocodeResult>(data['data']);
+    }
+    if (dataClassName == 'UploadPreparationResult') {
+      return deserialize<_it1jqxiu.UploadPreparationResult>(data['data']);
+    }
     if (dataClassName.startsWith('serverpod.')) {
       return _isp.Protocol().deserializeByClassName({
         ...data,
@@ -501,12 +1339,20 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
     switch (t) {
+      case _isz5oyfj.ResidentSession:
+        return _isz5oyfj.ResidentSession.t;
       case _idnag595.Mission:
         return _idnag595.Mission.t;
       case _i7er8bvr.MissionCompletion:
         return _i7er8bvr.MissionCompletion.t;
       case _idy4bvyi.Neighbor:
         return _idy4bvyi.Neighbor.t;
+      case _izy8rc0i.EnvironmentalIssue:
+        return _izy8rc0i.EnvironmentalIssue.t;
+      case _ieawux3e.IssueAttachment:
+        return _ieawux3e.IssueAttachment.t;
+      case _ixik5ob1.IssueUpdate:
+        return _ixik5ob1.IssueUpdate.t;
     }
     return null;
   }

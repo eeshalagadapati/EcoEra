@@ -1,0 +1,9 @@
+### Metadata for a selectable environmental issue category.
+class: IssueCategoryInfo
+fields:
+  category: IssueCategory
+  label: String
+  description: String
+  suggestedPriority: IssuePriority
+  defaultSlaHours: int
+  iconKey: String

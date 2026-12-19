@@ -1,0 +1,5 @@
+### Typed serializable exception for issue reporting validation and auth errors.
+exception: IssueException
+fields:
+  code: String
+  message: String

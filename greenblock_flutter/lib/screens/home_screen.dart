@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:greenblock_client/greenblock_client.dart';
 
 import '../client.dart';
+import '../services/resident_auth_service.dart';
 import '../utils/mission_style.dart';
 import '../widgets/leaderboard_view.dart';
 import '../widgets/mission_card.dart';
@@ -49,8 +50,18 @@ class _HomeScreenState extends State<HomeScreen> {
     });
 
     try {
+      var targetNeighborId = neighborId ?? _activeNeighborId;
+      if (targetNeighborId == null) {
+        final restored = await ResidentSessionController.instance
+            .ensureAuthenticated();
+        targetNeighborId = restored?.id;
+      }
+
       final snapshot = await client.game.getSnapshot(
-        neighborId: neighborId ?? _activeNeighborId,
+        neighborId: targetNeighborId,
+      );
+      await ResidentSessionController.instance.ensureAuthenticated(
+        preferredNeighborId: snapshot.activeNeighbor.id,
       );
       if (!mounted) return;
       setState(() {
@@ -119,10 +130,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _handleJoinNeighborhood(String name, String street) async {
     try {
-      final created = await client.game.joinNeighborhood(
-        displayName: name,
-        street: street,
-      );
+      final created = await ResidentSessionController.instance
+          .joinAndAuthenticate(
+            displayName: name,
+            street: street,
+          );
       if (!mounted) return;
       await _loadSnapshot(neighborId: created.id);
       if (!mounted) return;
