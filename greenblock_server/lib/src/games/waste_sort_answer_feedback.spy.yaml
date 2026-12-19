@@ -1,0 +1,8 @@
+### Per-item validation feedback computed by the server.
+class: WasteSortAnswerFeedback
+fields:
+  itemKey: String
+  selectedBin: WasteBinType
+  correctBin: WasteBinType
+  isCorrect: bool
+  explanation: String

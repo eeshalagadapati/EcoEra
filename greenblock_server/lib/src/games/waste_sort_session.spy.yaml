@@ -1,0 +1,26 @@
+### Stored educational game participation session for Sort It Right.
+### Kept intentionally separate from verified actions, streaks, and Eco-City ledger points.
+class: WasteSortSession
+table: waste_sort_session
+fields:
+  ### Optional link to an authenticated UserProfile once login is connected.
+  userProfileId: int?, relation(parent=user_profile, onDelete=SetNull)
+  ### Optional lightweight player identifier when no UserProfile is active.
+  playerIdentifier: String?
+  ### Stable game key ('sort_it_right').
+  gameKey: String
+  ### Always 'educational_game' to separate learning sessions from verified impact.
+  participationType: String
+  ### Authoritative score calculated by the server (10 points per correct sort).
+  score: int
+  ### Authoritative count of correctly sorted items.
+  correctCount: int
+  ### Total unique curated items validated in this session.
+  totalQuestions: int
+  ### Server timestamp when this session was saved (UTC).
+  completedAt: DateTime
+indexes:
+  waste_sort_session_player_date_idx:
+    fields: userProfileId, completedAt
+  waste_sort_session_game_date_idx:
+    fields: gameKey, completedAt

@@ -2,6 +2,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../theme/greenblock_theme.dart';
+
 /// Maps backend mission icon keys to Material icons.
 IconData missionIconFor(String iconKey) {
   return switch (iconKey) {
@@ -20,12 +22,12 @@ IconData missionIconFor(String iconKey) {
 /// Maps mission categories to soft accent colors.
 Color categoryAccentFor(String category) {
   return switch (category) {
-    'Waste' => const Color(0xFF2E7D32),
+    'Waste' => GreenblockTheme.forest,
     'Water' => const Color(0xFF0277BD),
-    'Energy' => const Color(0xFFEF6C00),
+    'Energy' => GreenblockTheme.amber,
     'Transport' => const Color(0xFF00796B),
     'Community' => const Color(0xFF6A1B9A),
-    _ => const Color(0xFF1E6F4A),
+    _ => GreenblockTheme.forest,
   };
 }
 
@@ -38,7 +40,7 @@ Color colorFromHex(String hex) {
       return Color(value);
     }
   }
-  return const Color(0xFF1E6F4A);
+  return GreenblockTheme.forest;
 }
 
 /// Returns up to two uppercase initials for a display name.

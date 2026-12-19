@@ -2,6 +2,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../theme/greenblock_theme.dart';
+
 /// Minimal placeholder screen for tabs that do not have content yet.
 class TabPlaceholderScreen extends StatelessWidget {
   const TabPlaceholderScreen({
@@ -27,10 +29,19 @@ class TabPlaceholderScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 40,
-              color: theme.colorScheme.primary.withValues(alpha: 0.7),
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: GreenblockTheme.cardSurface,
+                borderRadius: GreenblockTheme.cardRadius,
+                border: Border.all(color: GreenblockTheme.borderLight),
+              ),
+              child: Icon(
+                icon,
+                size: 34,
+                color: GreenblockTheme.charcoal,
+              ),
             ),
             const SizedBox(height: 12),
             Text(

@@ -1,0 +1,8 @@
+### A curated waste item displayed in the Sort It Right mini-game.
+class: WasteSortItem
+fields:
+  itemKey: String
+  name: String
+  iconKey: String
+  correctBin: WasteBinType
+  explanation: String

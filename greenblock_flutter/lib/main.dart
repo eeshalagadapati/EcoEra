@@ -22,7 +22,7 @@ class GreenblockApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: GreenblockTheme.light(),
       darkTheme: GreenblockTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.light,
       home: const MainShell(),
     );
   }

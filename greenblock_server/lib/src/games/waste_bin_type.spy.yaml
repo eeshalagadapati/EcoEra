@@ -1,0 +1,7 @@
+### Waste bin categories used by the Sort It Right educational mini-game.
+enum: WasteBinType
+serialized: byName
+values:
+  - recyclable
+  - organic
+  - generalWaste

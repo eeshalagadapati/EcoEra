@@ -2,3 +2,7 @@ game:
   - getSnapshot:
   - completeMission:
   - joinNeighborhood:
+wasteSort:
+  - getItems:
+  - submitSession:
+  - getRecentSessions:

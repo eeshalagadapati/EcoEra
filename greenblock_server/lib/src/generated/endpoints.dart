@@ -10,8 +10,11 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:greenblock_server/src/generated/games/submit_waste_sort_request.dart'
+    as _iq12cn4s;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../game/game_endpoint.dart' as _im5t12sm;
+import '../games/waste_sort_endpoint.dart' as _itj5w923;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -26,6 +29,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'game',
+          null,
+        ),
+      'wasteSort': _itj5w923.WasteSortEndpoint()
+        ..initialize(
+          server,
+          'wasteSort',
           null,
         ),
     };
@@ -106,6 +115,72 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     displayName: params['displayName'],
                     street: params['street'],
+                  ),
+        ),
+      },
+    );
+    connectors['wasteSort'] = _is.EndpointConnector(
+      name: 'wasteSort',
+      endpoint: endpoints['wasteSort']!,
+      methodConnectors: {
+        'getItems': _is.MethodConnector(
+          name: 'getItems',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['wasteSort'] as _itj5w923.WasteSortEndpoint)
+                  .getItems(session),
+        ),
+        'submitSession': _is.MethodConnector(
+          name: 'submitSession',
+          params: {
+            'request': _is.ParameterDescription(
+              name: 'request',
+              type: _is.getType<_iq12cn4s.SubmitWasteSortRequest>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['wasteSort'] as _itj5w923.WasteSortEndpoint)
+                  .submitSession(
+                    session,
+                    params['request'],
+                  ),
+        ),
+        'getRecentSessions': _is.MethodConnector(
+          name: 'getRecentSessions',
+          params: {
+            'userProfileId': _is.ParameterDescription(
+              name: 'userProfileId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'playerIdentifier': _is.ParameterDescription(
+              name: 'playerIdentifier',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['wasteSort'] as _itj5w923.WasteSortEndpoint)
+                  .getRecentSessions(
+                    session,
+                    userProfileId: params['userProfileId'],
+                    playerIdentifier: params['playerIdentifier'],
+                    limit: params['limit'],
                   ),
         ),
       },

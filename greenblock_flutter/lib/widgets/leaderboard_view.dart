@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:greenblock_client/greenblock_client.dart';
 
+import '../theme/greenblock_theme.dart';
 import '../utils/mission_style.dart';
 
 /// Displays the neighbourhood leaderboard and recent activity feed.
@@ -24,7 +25,7 @@ class LeaderboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Column(
+    final boardSection = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -56,19 +57,29 @@ class LeaderboardView extends StatelessWidget {
                   Divider(
                     height: 1,
                     indent: 66,
-                    color: theme.colorScheme.outlineVariant.withValues(
-                      alpha: 0.45,
-                    ),
+                    color: GreenblockTheme.borderLight,
                   ),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 24),
+      ],
+    );
+
+    final activitySection = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         Text(
           'Recent block activity',
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Latest verified completions across the neighbourhood.',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: 12),
@@ -92,18 +103,39 @@ class LeaderboardView extends StatelessWidget {
                 for (var i = 0; i < recentActivity.length; i++) ...[
                   _ActivityRow(entry: recentActivity[i]),
                   if (i < recentActivity.length - 1)
-                    Divider(
+                    const Divider(
                       height: 1,
                       indent: 62,
-                      color: theme.colorScheme.outlineVariant.withValues(
-                        alpha: 0.4,
-                      ),
+                      color: GreenblockTheme.borderLight,
                     ),
                 ],
               ],
             ),
           ),
       ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 820) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 6, child: boardSection),
+              const SizedBox(width: 16),
+              Expanded(flex: 5, child: activitySection),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            boardSection,
+            const SizedBox(height: 22),
+            activitySection,
+          ],
+        );
+      },
     );
   }
 }
@@ -128,7 +160,7 @@ class _LeaderboardRow extends StatelessWidget {
 
     return Material(
       color: isActive
-          ? theme.colorScheme.primary.withValues(alpha: 0.08)
+          ? GreenblockTheme.limeAccent.withValues(alpha: 0.25)
           : Colors.transparent,
       child: InkWell(
         onTap: onTap,
@@ -173,19 +205,19 @@ class _LeaderboardRow extends StatelessWidget {
                           const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
+                              horizontal: 7,
                               vertical: 2,
                             ),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primary,
-                              borderRadius: BorderRadius.circular(999),
+                            decoration: const BoxDecoration(
+                              color: GreenblockTheme.charcoal,
+                              borderRadius: GreenblockTheme.pillRadius,
                             ),
                             child: const Text(
                               'YOU',
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                                color: GreenblockTheme.limeAccent,
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -211,7 +243,7 @@ class _LeaderboardRow extends StatelessWidget {
                     '${neighbor.totalPoints}',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: theme.colorScheme.primary,
+                      color: GreenblockTheme.charcoal,
                     ),
                   ),
                   Text(
@@ -290,7 +322,9 @@ class _ActivityRow extends StatelessWidget {
               children: [
                 RichText(
                   text: TextSpan(
-                    style: theme.textTheme.bodyMedium,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: GreenblockTheme.charcoal,
+                    ),
                     children: [
                       TextSpan(
                         text: entry.neighborName,
@@ -315,11 +349,19 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            '+${entry.pointsAwarded}',
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.secondary,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: const BoxDecoration(
+              color: GreenblockTheme.limeAccent,
+              borderRadius: GreenblockTheme.pillRadius,
+            ),
+            child: Text(
+              '+${entry.pointsAwarded}',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: GreenblockTheme.charcoal,
+              ),
             ),
           ),
         ],

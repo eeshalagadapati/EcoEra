@@ -1,0 +1,5 @@
+### One player sorting choice submitted for server-side validation.
+class: WasteSortAnswer
+fields:
+  itemKey: String
+  selectedBin: WasteBinType

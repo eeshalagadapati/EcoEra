@@ -19,6 +19,14 @@ import 'package:greenblock_server/src/generated/game/neighbor.dart'
     as _iwm4elam;
 import 'package:greenblock_server/src/generated/game/neighborhood_snapshot.dart'
     as _i25ldk91;
+import 'package:greenblock_server/src/generated/games/submit_waste_sort_request.dart'
+    as _iq12cn4s;
+import 'package:greenblock_server/src/generated/games/waste_sort_item.dart'
+    as _icghtan3;
+import 'package:greenblock_server/src/generated/games/waste_sort_session.dart'
+    as _ioblpaom;
+import 'package:greenblock_server/src/generated/games/waste_sort_session_result.dart'
+    as _izkrzskf;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_test/serverpod_test.dart' as _ist;
 import 'package:greenblock_server/src/generated/protocol.dart';
@@ -155,6 +163,8 @@ void withServerpod(
 
 class TestEndpoints {
   late final _GameEndpoint game;
+
+  late final _WasteSortEndpoint wasteSort;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -165,6 +175,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _is.EndpointDispatch endpoints,
   ) {
     game = _GameEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    wasteSort = _WasteSortEndpoint(
       endpoints,
       serializationManager,
     );
@@ -277,6 +291,115 @@ class _GameEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iwm4elam.Neighbor>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _WasteSortEndpoint {
+  _WasteSortEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_icghtan3.WasteSortItem>> getItems(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'wasteSort',
+            method: 'getItems',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'wasteSort',
+          methodName: 'getItems',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_icghtan3.WasteSortItem>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_izkrzskf.WasteSortSessionResult> submitSession(
+    _ist.TestSessionBuilder sessionBuilder,
+    _iq12cn4s.SubmitWasteSortRequest request,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'wasteSort',
+            method: 'submitSession',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'wasteSort',
+          methodName: 'submitSession',
+          parameters: _ist.testObjectToJson({'request': request}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_izkrzskf.WasteSortSessionResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ioblpaom.WasteSortSession>> getRecentSessions(
+    _ist.TestSessionBuilder sessionBuilder, {
+    int? userProfileId,
+    String? playerIdentifier,
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'wasteSort',
+            method: 'getRecentSessions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'wasteSort',
+          methodName: 'getRecentSessions',
+          parameters: _ist.testObjectToJson({
+            'userProfileId': userProfileId,
+            'playerIdentifier': playerIdentifier,
+            'limit': limit,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ioblpaom.WasteSortSession>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

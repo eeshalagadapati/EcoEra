@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:greenblock_client/src/protocol/games/waste_sort_item.dart'
+    as _iyclti6g;
+import 'package:greenblock_client/src/protocol/games/waste_sort_session.dart'
+    as _ije0dthp;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'foundation/action_record.dart' as _i6d5i2yz;
 import 'foundation/action_verification_status.dart' as _ib4g5j8p;
@@ -32,6 +36,13 @@ import 'game/mission_completion.dart' as _i7er8bvr;
 import 'game/mission_status.dart' as _ir61fo3o;
 import 'game/neighbor.dart' as _idy4bvyi;
 import 'game/neighborhood_snapshot.dart' as _inaot9ja;
+import 'games/submit_waste_sort_request.dart' as _ikh6oo80;
+import 'games/waste_bin_type.dart' as _iozwxfcy;
+import 'games/waste_sort_answer.dart' as _i48uads6;
+import 'games/waste_sort_answer_feedback.dart' as _ivehpftd;
+import 'games/waste_sort_item.dart' as _i347mk6a;
+import 'games/waste_sort_session.dart' as _il1z6atb;
+import 'games/waste_sort_session_result.dart' as _iu04vl6r;
 export 'foundation/action_record.dart';
 export 'foundation/action_verification_status.dart';
 export 'foundation/badge_definition.dart';
@@ -52,6 +63,13 @@ export 'game/mission_completion.dart';
 export 'game/mission_status.dart';
 export 'game/neighbor.dart';
 export 'game/neighborhood_snapshot.dart';
+export 'games/submit_waste_sort_request.dart';
+export 'games/waste_bin_type.dart';
+export 'games/waste_sort_answer.dart';
+export 'games/waste_sort_answer_feedback.dart';
+export 'games/waste_sort_item.dart';
+export 'games/waste_sort_session.dart';
+export 'games/waste_sort_session_result.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -87,6 +105,13 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir61fo3o.MissionStatus>,
           _isc.getType<_idy4bvyi.Neighbor>,
           _isc.getType<_inaot9ja.NeighborhoodSnapshot>,
+          _isc.getType<_ikh6oo80.SubmitWasteSortRequest>,
+          _isc.getType<_iozwxfcy.WasteBinType>,
+          _isc.getType<_i48uads6.WasteSortAnswer>,
+          _isc.getType<_ivehpftd.WasteSortAnswerFeedback>,
+          _isc.getType<_i347mk6a.WasteSortItem>,
+          _isc.getType<_il1z6atb.WasteSortSession>,
+          _isc.getType<_iu04vl6r.WasteSortSessionResult>,
           _isc.getType<_i6d5i2yz.ActionRecord?>,
           _isc.getType<_ib4g5j8p.ActionVerificationStatus?>,
           _isc.getType<_i614tijk.BadgeDefinition?>,
@@ -107,9 +132,20 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir61fo3o.MissionStatus?>,
           _isc.getType<_idy4bvyi.Neighbor?>,
           _isc.getType<_inaot9ja.NeighborhoodSnapshot?>,
+          _isc.getType<_ikh6oo80.SubmitWasteSortRequest?>,
+          _isc.getType<_iozwxfcy.WasteBinType?>,
+          _isc.getType<_i48uads6.WasteSortAnswer?>,
+          _isc.getType<_ivehpftd.WasteSortAnswerFeedback?>,
+          _isc.getType<_i347mk6a.WasteSortItem?>,
+          _isc.getType<_il1z6atb.WasteSortSession?>,
+          _isc.getType<_iu04vl6r.WasteSortSessionResult?>,
           _isc.getType<List<_ir61fo3o.MissionStatus>>,
           _isc.getType<List<_idy4bvyi.Neighbor>>,
           _isc.getType<List<_ianuvd3r.ActivityEntry>>,
+          _isc.getType<List<_i48uads6.WasteSortAnswer>>,
+          _isc.getType<List<_ivehpftd.WasteSortAnswerFeedback>>,
+          _isc.getType<List<_iyclti6g.WasteSortItem>>,
+          _isc.getType<List<_ije0dthp.WasteSortSession>>,
         ],
         modules: const [],
         classNames: const [
@@ -133,6 +169,13 @@ class Protocol extends _isc.SerializationManager
           'MissionStatus',
           'Neighbor',
           'NeighborhoodSnapshot',
+          'SubmitWasteSortRequest',
+          'WasteBinType',
+          'WasteSortAnswer',
+          'WasteSortAnswerFeedback',
+          'WasteSortItem',
+          'WasteSortSession',
+          'WasteSortSessionResult',
         ],
       );
 
@@ -220,6 +263,27 @@ class Protocol extends _isc.SerializationManager
     if (t == _inaot9ja.NeighborhoodSnapshot) {
       return _inaot9ja.NeighborhoodSnapshot.fromJson(data) as T;
     }
+    if (t == _ikh6oo80.SubmitWasteSortRequest) {
+      return _ikh6oo80.SubmitWasteSortRequest.fromJson(data) as T;
+    }
+    if (t == _iozwxfcy.WasteBinType) {
+      return _iozwxfcy.WasteBinType.fromJson(data) as T;
+    }
+    if (t == _i48uads6.WasteSortAnswer) {
+      return _i48uads6.WasteSortAnswer.fromJson(data) as T;
+    }
+    if (t == _ivehpftd.WasteSortAnswerFeedback) {
+      return _ivehpftd.WasteSortAnswerFeedback.fromJson(data) as T;
+    }
+    if (t == _i347mk6a.WasteSortItem) {
+      return _i347mk6a.WasteSortItem.fromJson(data) as T;
+    }
+    if (t == _il1z6atb.WasteSortSession) {
+      return _il1z6atb.WasteSortSession.fromJson(data) as T;
+    }
+    if (t == _iu04vl6r.WasteSortSessionResult) {
+      return _iu04vl6r.WasteSortSessionResult.fromJson(data) as T;
+    }
     if (t == _isc.getType<_i6d5i2yz.ActionRecord?>()) {
       return (data != null ? _i6d5i2yz.ActionRecord.fromJson(data) : null) as T;
     }
@@ -298,6 +362,39 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    if (t == _isc.getType<_ikh6oo80.SubmitWasteSortRequest?>()) {
+      return (data != null
+              ? _ikh6oo80.SubmitWasteSortRequest.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iozwxfcy.WasteBinType?>()) {
+      return (data != null ? _iozwxfcy.WasteBinType.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i48uads6.WasteSortAnswer?>()) {
+      return (data != null ? _i48uads6.WasteSortAnswer.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ivehpftd.WasteSortAnswerFeedback?>()) {
+      return (data != null
+              ? _ivehpftd.WasteSortAnswerFeedback.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_i347mk6a.WasteSortItem?>()) {
+      return (data != null ? _i347mk6a.WasteSortItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_il1z6atb.WasteSortSession?>()) {
+      return (data != null ? _il1z6atb.WasteSortSession.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iu04vl6r.WasteSortSessionResult?>()) {
+      return (data != null
+              ? _iu04vl6r.WasteSortSessionResult.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == List<_ir61fo3o.MissionStatus>) {
       return (data as List)
               .map((e) => deserialize<_ir61fo3o.MissionStatus>(e))
@@ -313,6 +410,30 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_ianuvd3r.ActivityEntry>) {
       return (data as List)
               .map((e) => deserialize<_ianuvd3r.ActivityEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i48uads6.WasteSortAnswer>) {
+      return (data as List)
+              .map((e) => deserialize<_i48uads6.WasteSortAnswer>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ivehpftd.WasteSortAnswerFeedback>) {
+      return (data as List)
+              .map((e) => deserialize<_ivehpftd.WasteSortAnswerFeedback>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iyclti6g.WasteSortItem>) {
+      return (data as List)
+              .map((e) => deserialize<_iyclti6g.WasteSortItem>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ije0dthp.WasteSortSession>) {
+      return (data as List)
+              .map((e) => deserialize<_ije0dthp.WasteSortSession>(e))
               .toList()
           as T;
     }
@@ -341,6 +462,13 @@ class Protocol extends _isc.SerializationManager
       _ir61fo3o.MissionStatus => 'MissionStatus',
       _idy4bvyi.Neighbor => 'Neighbor',
       _inaot9ja.NeighborhoodSnapshot => 'NeighborhoodSnapshot',
+      _ikh6oo80.SubmitWasteSortRequest => 'SubmitWasteSortRequest',
+      _iozwxfcy.WasteBinType => 'WasteBinType',
+      _i48uads6.WasteSortAnswer => 'WasteSortAnswer',
+      _ivehpftd.WasteSortAnswerFeedback => 'WasteSortAnswerFeedback',
+      _i347mk6a.WasteSortItem => 'WasteSortItem',
+      _il1z6atb.WasteSortSession => 'WasteSortSession',
+      _iu04vl6r.WasteSortSessionResult => 'WasteSortSessionResult',
       _ => null,
     };
   }
@@ -395,6 +523,20 @@ class Protocol extends _isc.SerializationManager
         return 'Neighbor';
       case _inaot9ja.NeighborhoodSnapshot():
         return 'NeighborhoodSnapshot';
+      case _ikh6oo80.SubmitWasteSortRequest():
+        return 'SubmitWasteSortRequest';
+      case _iozwxfcy.WasteBinType():
+        return 'WasteBinType';
+      case _i48uads6.WasteSortAnswer():
+        return 'WasteSortAnswer';
+      case _ivehpftd.WasteSortAnswerFeedback():
+        return 'WasteSortAnswerFeedback';
+      case _i347mk6a.WasteSortItem():
+        return 'WasteSortItem';
+      case _il1z6atb.WasteSortSession():
+        return 'WasteSortSession';
+      case _iu04vl6r.WasteSortSessionResult():
+        return 'WasteSortSessionResult';
     }
     return null;
   }
@@ -464,6 +606,27 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'NeighborhoodSnapshot') {
       return deserialize<_inaot9ja.NeighborhoodSnapshot>(data['data']);
+    }
+    if (dataClassName == 'SubmitWasteSortRequest') {
+      return deserialize<_ikh6oo80.SubmitWasteSortRequest>(data['data']);
+    }
+    if (dataClassName == 'WasteBinType') {
+      return deserialize<_iozwxfcy.WasteBinType>(data['data']);
+    }
+    if (dataClassName == 'WasteSortAnswer') {
+      return deserialize<_i48uads6.WasteSortAnswer>(data['data']);
+    }
+    if (dataClassName == 'WasteSortAnswerFeedback') {
+      return deserialize<_ivehpftd.WasteSortAnswerFeedback>(data['data']);
+    }
+    if (dataClassName == 'WasteSortItem') {
+      return deserialize<_i347mk6a.WasteSortItem>(data['data']);
+    }
+    if (dataClassName == 'WasteSortSession') {
+      return deserialize<_il1z6atb.WasteSortSession>(data['data']);
+    }
+    if (dataClassName == 'WasteSortSessionResult') {
+      return deserialize<_iu04vl6r.WasteSortSessionResult>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

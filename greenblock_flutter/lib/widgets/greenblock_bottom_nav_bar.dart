@@ -2,6 +2,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../theme/greenblock_theme.dart';
+
 /// Descriptor for a top-level tab in [GreenblockBottomNavBar].
 class GreenblockNavItem {
   const GreenblockNavItem({
@@ -17,7 +19,7 @@ class GreenblockNavItem {
   final bool isCenterAction;
 }
 
-/// Ordered list of the five primary navigation tabs.
+/// Ordered list of the six primary navigation tabs.
 const List<GreenblockNavItem> kGreenblockNavItems = [
   GreenblockNavItem(
     label: 'Home',
@@ -28,6 +30,11 @@ const List<GreenblockNavItem> kGreenblockNavItems = [
     label: 'Map',
     icon: Icons.map_outlined,
     selectedIcon: Icons.map_rounded,
+  ),
+  GreenblockNavItem(
+    label: 'Games',
+    icon: Icons.sports_esports_outlined,
+    selectedIcon: Icons.sports_esports_rounded,
   ),
   GreenblockNavItem(
     label: 'Report',
@@ -47,7 +54,7 @@ const List<GreenblockNavItem> kGreenblockNavItems = [
   ),
 ];
 
-/// Fixed five-tab bottom navigation bar with a raised circular Report button.
+/// Fixed six-tab bottom navigation bar with a raised circular Report button.
 class GreenblockBottomNavBar extends StatelessWidget {
   const GreenblockBottomNavBar({
     super.key,
@@ -61,7 +68,7 @@ class GreenblockBottomNavBar extends StatelessWidget {
   static const double _barHeight = 68;
   static const double _centerRaise = 20;
   static const double _centerButtonSize = 56;
-  static const int _centerIndex = 2;
+  static const int _centerIndex = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -70,9 +77,7 @@ class GreenblockBottomNavBar extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final barSurface =
         theme.navigationBarTheme.backgroundColor ?? colorScheme.surface;
-    final borderColor = theme.brightness == Brightness.dark
-        ? const Color(0xFF263A2F)
-        : const Color(0xFFDDE6DA);
+    final borderColor = GreenblockTheme.borderLight;
 
     return SizedBox(
       height: _barHeight + _centerRaise + bottomInset,
@@ -130,17 +135,34 @@ class GreenblockBottomNavBar extends StatelessWidget {
               ),
             ),
           ),
-          // Raised circular center action button anchored over the middle slot.
+          // Raised circular Report button aligned directly over the Report slot.
           Positioned(
             top: 0,
             left: 0,
             right: 0,
-            child: Center(
-              child: _RaisedReportButton(
-                item: kGreenblockNavItems[_centerIndex],
-                isSelected: currentIndex == _centerIndex,
-                barSurface: barSurface,
-                onTap: () => onDestinationSelected(_centerIndex),
+            height: _centerButtonSize,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < kGreenblockNavItems.length; i++)
+                      Expanded(
+                        child: i == _centerIndex
+                            ? Center(
+                                child: _RaisedReportButton(
+                                  item: kGreenblockNavItems[_centerIndex],
+                                  isSelected: currentIndex == _centerIndex,
+                                  barSurface: barSurface,
+                                  onTap: () =>
+                                      onDestinationSelected(_centerIndex),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -168,7 +190,7 @@ class _RegularNavTab extends StatelessWidget {
     final indicatorColor =
         theme.navigationBarTheme.indicatorColor ??
         colorScheme.primary.withValues(alpha: 0.14);
-    final activeColor = colorScheme.primary;
+    final activeColor = GreenblockTheme.charcoal;
     final inactiveColor = colorScheme.onSurfaceVariant;
 
     return Semantics(
@@ -177,7 +199,7 @@ class _RegularNavTab extends StatelessWidget {
       label: item.label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: GreenblockTheme.pillRadius,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
           child: Column(
@@ -186,11 +208,11 @@ class _RegularNavTab extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,
-                width: 48,
+                width: 42,
                 height: 30,
                 decoration: BoxDecoration(
                   color: isSelected ? indicatorColor : Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: GreenblockTheme.pillRadius,
                 ),
                 child: Icon(
                   isSelected ? item.selectedIcon : item.icon,
@@ -234,7 +256,7 @@ class _CenterTabLabelSlot extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final labelColor = isSelected
-        ? colorScheme.secondary
+        ? GreenblockTheme.charcoal
         : colorScheme.onSurfaceVariant;
 
     return Semantics(
@@ -243,7 +265,7 @@ class _CenterTabLabelSlot extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: GreenblockTheme.pillRadius,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
           child: Column(
@@ -285,14 +307,12 @@ class _RaisedReportButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final fillColor = isSelected ? colorScheme.secondary : colorScheme.primary;
+    final fillColor = isSelected
+        ? GreenblockTheme.limeAccent
+        : GreenblockTheme.charcoal;
     final iconColor = isSelected
-        ? (theme.brightness == Brightness.dark
-              ? const Color(0xFF141D17)
-              : Colors.white)
-        : colorScheme.onPrimary;
+        ? GreenblockTheme.charcoal
+        : GreenblockTheme.limeAccent;
 
     return Semantics(
       button: true,

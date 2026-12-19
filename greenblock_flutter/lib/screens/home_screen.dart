@@ -4,13 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:greenblock_client/greenblock_client.dart';
 
 import '../client.dart';
+import '../theme/greenblock_theme.dart';
 import '../utils/mission_style.dart';
 import '../widgets/leaderboard_view.dart';
 import '../widgets/mission_card.dart';
 import '../widgets/player_dialogs.dart';
 import '../widgets/progress_hero_card.dart';
 
-/// Main screen for the Greenblock neighbourhood sustainability game.
+/// Main dashboard screen for the Greenblock Neighbourhood Challenge.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -26,6 +27,21 @@ class _HomeScreenState extends State<HomeScreen> {
     'Transport',
     'Water',
     'Community',
+  ];
+
+  static const List<String> _monthNames = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   NeighborhoodSnapshot? _snapshot;
@@ -162,84 +178,232 @@ class _HomeScreenState extends State<HomeScreen> {
         .toList();
   }
 
+  String _currentPeriodLabel() {
+    final now = DateTime.now();
+    return '${_monthNames[now.month - 1]} ${now.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final snapshot = _snapshot;
-    final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary,
-                borderRadius: BorderRadius.circular(10),
+      backgroundColor: GreenblockTheme.canvas,
+      body: SafeArea(
+        bottom: false,
+        child: _buildBody(context, snapshot),
+      ),
+    );
+  }
+
+  Widget _buildTopBar(BuildContext context, NeighborhoodSnapshot? snapshot) {
+    final isCompact = MediaQuery.sizeOf(context).width < 900;
+
+    return Row(
+      children: [
+        if (snapshot != null)
+          Flexible(
+            child: InkWell(
+              onTap: _openNeighborSwitcher,
+              borderRadius: GreenblockTheme.pillRadius,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(
+                      radius: 20,
+                      backgroundColor: colorFromHex(
+                        snapshot.activeNeighbor.avatarColorHex,
+                      ),
+                      child: Text(
+                        initialsFor(snapshot.activeNeighbor.displayName),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            snapshot.activeNeighbor.displayName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: GreenblockTheme.charcoal,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              height: 1.15,
+                            ),
+                          ),
+                          Text(
+                            snapshot.activeNeighbor.street,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: GreenblockTheme.textMuted,
+                              fontSize: 12,
+                              height: 1.15,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      color: GreenblockTheme.charcoal,
+                      size: 20,
+                    ),
+                  ],
+                ),
               ),
-              child: const Icon(
-                Icons.eco_rounded,
-                color: Colors.white,
-                size: 20,
+            ),
+          )
+        else if (isCompact)
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: const BoxDecoration(
+                  color: GreenblockTheme.charcoal,
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ),
+                child: const Icon(
+                  Icons.eco_rounded,
+                  color: GreenblockTheme.limeAccent,
+                  size: 19,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Text(
+                'Greenblock',
+                style: TextStyle(
+                  color: GreenblockTheme.charcoal,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        const Spacer(),
+        Tooltip(
+          message: 'Refresh dashboard',
+          child: Material(
+            color: GreenblockTheme.cardSurface,
+            shape: const CircleBorder(
+              side: BorderSide(color: GreenblockTheme.borderLight),
+            ),
+            child: InkWell(
+              onTap: () => _loadSnapshot(),
+              customBorder: const CircleBorder(),
+              child: const SizedBox(
+                width: 40,
+                height: 40,
+                child: Icon(
+                  Icons.refresh_rounded,
+                  color: GreenblockTheme.charcoal,
+                  size: 20,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHeadingRow(BuildContext context) {
+    final periodLabel = _currentPeriodLabel();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 560;
+        final heading = const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Neighbourhood Challenge',
+              style: TextStyle(
+                color: GreenblockTheme.charcoal,
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.7,
+                height: 1.1,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'Complete practical sustainability actions with your block.',
+              style: TextStyle(
+                color: GreenblockTheme.textMuted,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        );
+
+        final periodBadge = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              periodLabel,
+              style: const TextStyle(
+                color: GreenblockTheme.textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
               ),
             ),
             const SizedBox(width: 10),
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Greenblock',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    height: 1.05,
-                  ),
-                ),
-                Text(
-                  'Neighbourhood Challenge',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        actions: [
-          if (snapshot != null)
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: ActionChip(
-                avatar: CircleAvatar(
-                  backgroundColor: colorFromHex(
-                    snapshot.activeNeighbor.avatarColorHex,
-                  ),
-                  child: Text(
-                    initialsFor(snapshot.activeNeighbor.displayName),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: GreenblockTheme.cardSurface,
+                borderRadius: GreenblockTheme.pillRadius,
+                border: Border.all(color: GreenblockTheme.borderLight),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'This Month',
+                    style: TextStyle(
+                      color: GreenblockTheme.charcoal,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                ),
-                label: Text(
-                  snapshot.activeNeighbor.displayName.split(' ').first,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                onPressed: _openNeighborSwitcher,
+                ],
               ),
             ),
-          IconButton(
-            tooltip: 'Refresh',
-            onPressed: () => _loadSnapshot(),
-            icon: const Icon(Icons.refresh_rounded),
-          ),
-        ],
-      ),
-      body: _buildBody(context, snapshot),
+          ],
+        );
+
+        if (compact) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              heading,
+              const SizedBox(height: 12),
+              periodBadge,
+            ],
+          );
+        }
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(child: heading),
+            const SizedBox(width: 16),
+            periodBadge,
+          ],
+        );
+      },
     );
   }
 
@@ -304,125 +468,210 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return RefreshIndicator(
       onRefresh: () => _loadSnapshot(),
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 780),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-            children: [
-              ProgressHeroCard(
-                totalPoints: snapshot.totalPoints,
-                goalPoints: snapshot.goalPoints,
-                totalMissionsCompleted: snapshot.totalMissionsCompleted,
-                totalCo2SavedKg: snapshot.totalCo2SavedKg,
-                activePlayerName: snapshot.activeNeighbor.displayName,
-                activePlayerPoints: snapshot.activeNeighbor.totalPoints,
-                activePlayerCompleted:
-                    snapshot.activeNeighbor.missionsCompleted,
-              ),
-              const SizedBox(height: 18),
-              SegmentedButton<int>(
-                segments: const [
-                  ButtonSegment<int>(
-                    value: 0,
-                    icon: Icon(Icons.task_alt_rounded),
-                    label: Text('Missions'),
-                  ),
-                  ButtonSegment<int>(
-                    value: 1,
-                    icon: Icon(Icons.leaderboard_rounded),
-                    label: Text('Leaderboard'),
-                  ),
-                ],
-                selected: {_selectedTab},
-                onSelectionChanged: (selection) =>
-                    setState(() => _selectedTab = selection.first),
-              ),
-              const SizedBox(height: 20),
-              if (_selectedTab == 0) ...[
-                Row(
-                  children: [
-                    Text(
-                      'Sustainability missions',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      openCount == 0
-                          ? 'All complete!'
-                          : '$openCount open for you',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
+        children: [
+          _buildTopBar(context, snapshot),
+          const SizedBox(height: 20),
+          _buildHeadingRow(context),
+          const SizedBox(height: 20),
+          ProgressHeroCard(
+            totalPoints: snapshot.totalPoints,
+            goalPoints: snapshot.goalPoints,
+            totalMissionsCompleted: snapshot.totalMissionsCompleted,
+            totalCo2SavedKg: snapshot.totalCo2SavedKg,
+            activePlayerName: snapshot.activeNeighbor.displayName,
+            activePlayerPoints: snapshot.activeNeighbor.totalPoints,
+            activePlayerCompleted: snapshot.activeNeighbor.missionsCompleted,
+          ),
+          const SizedBox(height: 20),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: SegmentedButton<int>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment<int>(
+                  value: 0,
+                  icon: Icon(Icons.task_alt_rounded, size: 18),
+                  label: Text('Missions'),
                 ),
-                const SizedBox(height: 10),
-                SizedBox(
-                  height: 38,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _categories.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (context, index) {
-                      final category = _categories[index];
-                      final selected = category == _selectedCategory;
-                      return ChoiceChip(
-                        label: Text(category),
-                        selected: selected,
-                        onSelected: (_) =>
-                            setState(() => _selectedCategory = category),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 14),
-                for (final status in filtered) ...[
-                  MissionCard(
-                    status: status,
-                    isBusy: _completingMissionId == status.mission.id,
-                    onComplete: () => _handleCompleteMission(status),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                if (filtered.isEmpty)
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Center(
-                        child: Text(
-                          'No missions in this category yet.',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ),
-                    ),
-                  ),
-              ] else ...[
-                LeaderboardView(
-                  leaderboard: snapshot.leaderboard,
-                  activeNeighborId: snapshot.activeNeighbor.id,
-                  recentActivity: snapshot.recentActivity,
-                  onSelectNeighbor: (neighbor) {
-                    _loadSnapshot(neighborId: neighbor.id);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        content: Text(
-                          'Now playing as ${neighbor.displayName}.',
-                        ),
-                      ),
-                    );
-                  },
+                ButtonSegment<int>(
+                  value: 1,
+                  icon: Icon(Icons.leaderboard_rounded, size: 18),
+                  label: Text('Leaderboard'),
                 ),
               ],
-            ],
+              selected: {_selectedTab},
+              onSelectionChanged: (selection) =>
+                  setState(() => _selectedTab = selection.first),
+            ),
           ),
-        ),
+          const SizedBox(height: 18),
+          if (_selectedTab == 0) ...[
+            Row(
+              children: [
+                Text(
+                  'Sustainability missions',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: GreenblockTheme.charcoal,
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: openCount == 0
+                        ? GreenblockTheme.limeAccent
+                        : GreenblockTheme.cardSurface,
+                    borderRadius: GreenblockTheme.pillRadius,
+                    border: Border.all(color: GreenblockTheme.borderLight),
+                  ),
+                  child: Text(
+                    openCount == 0
+                        ? 'All complete!'
+                        : '$openCount open for you',
+                    style: const TextStyle(
+                      color: GreenblockTheme.charcoal,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 40,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _categories.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final category = _categories[index];
+                  final selected = category == _selectedCategory;
+                  return ChoiceChip(
+                    label: Text(category),
+                    selected: selected,
+                    showCheckmark: false,
+                    onSelected: (_) =>
+                        setState(() => _selectedCategory = category),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 14),
+            if (filtered.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Text(
+                      'No missions in this category yet.',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                ),
+              )
+            else
+              _ResponsiveMissionGrid(
+                missions: filtered,
+                completingMissionId: _completingMissionId,
+                onComplete: _handleCompleteMission,
+              ),
+          ] else ...[
+            LeaderboardView(
+              leaderboard: snapshot.leaderboard,
+              activeNeighborId: snapshot.activeNeighbor.id,
+              recentActivity: snapshot.recentActivity,
+              onSelectNeighbor: (neighbor) {
+                _loadSnapshot(neighborId: neighbor.id);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    behavior: SnackBarBehavior.floating,
+                    content: Text('Now playing as ${neighbor.displayName}.'),
+                  ),
+                );
+              },
+            ),
+          ],
+        ],
       ),
+    );
+  }
+}
+
+class _ResponsiveMissionGrid extends StatelessWidget {
+  const _ResponsiveMissionGrid({
+    required this.missions,
+    required this.completingMissionId,
+    required this.onComplete,
+  });
+
+  final List<MissionStatus> missions;
+  final int? completingMissionId;
+  final ValueChanged<MissionStatus> onComplete;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useTwoColumns = constraints.maxWidth >= 700;
+        if (!useTwoColumns) {
+          return Column(
+            children: [
+              for (var i = 0; i < missions.length; i++) ...[
+                MissionCard(
+                  status: missions[i],
+                  isBusy: completingMissionId == missions[i].mission.id,
+                  onComplete: () => onComplete(missions[i]),
+                ),
+                if (i < missions.length - 1) const SizedBox(height: 12),
+              ],
+            ],
+          );
+        }
+
+        final rows = <Widget>[];
+        for (var i = 0; i < missions.length; i += 2) {
+          final hasSecond = i + 1 < missions.length;
+          rows.add(
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: MissionCard(
+                      status: missions[i],
+                      isBusy: completingMissionId == missions[i].mission.id,
+                      onComplete: () => onComplete(missions[i]),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: hasSecond
+                        ? MissionCard(
+                            status: missions[i + 1],
+                            isBusy:
+                                completingMissionId ==
+                                missions[i + 1].mission.id,
+                            onComplete: () => onComplete(missions[i + 1]),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+          );
+          if (i + 2 < missions.length) {
+            rows.add(const SizedBox(height: 14));
+          }
+        }
+        return Column(children: rows);
+      },
     );
   }
 }

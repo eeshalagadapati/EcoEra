@@ -16,6 +16,14 @@ import 'package:greenblock_client/src/protocol/game/complete_mission_result.dart
 import 'package:greenblock_client/src/protocol/game/neighbor.dart' as _iv0k2hca;
 import 'package:greenblock_client/src/protocol/game/neighborhood_snapshot.dart'
     as _i4ugne65;
+import 'package:greenblock_client/src/protocol/games/submit_waste_sort_request.dart'
+    as _i2mt21au;
+import 'package:greenblock_client/src/protocol/games/waste_sort_item.dart'
+    as _iyclti6g;
+import 'package:greenblock_client/src/protocol/games/waste_sort_session.dart'
+    as _ije0dthp;
+import 'package:greenblock_client/src/protocol/games/waste_sort_session_result.dart'
+    as _iy5eo1mi;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
@@ -65,6 +73,51 @@ class EndpointGame extends _isc.EndpointRef {
   );
 }
 
+/// Backend endpoint for the EcoEra Sort It Right educational mini-game.
+///
+/// Game sessions represent educational participation only and never write to
+/// `action_record`, `points_ledger_entry`, `streak_state`, or civic scores.
+/// {@category Endpoint}
+class EndpointWasteSort extends _isc.EndpointRef {
+  EndpointWasteSort(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'wasteSort';
+
+  /// Returns the curated list of waste-sorting items.
+  _ida.Future<List<_iyclti6g.WasteSortItem>> getItems() =>
+      caller.callServerEndpoint<List<_iyclti6g.WasteSortItem>>(
+        'wasteSort',
+        'getItems',
+        {},
+      );
+
+  /// Validates player answers against the server catalog, computes the
+  /// authoritative score, and saves an educational [WasteSortSession].
+  _ida.Future<_iy5eo1mi.WasteSortSessionResult> submitSession(
+    _i2mt21au.SubmitWasteSortRequest request,
+  ) => caller.callServerEndpoint<_iy5eo1mi.WasteSortSessionResult>(
+    'wasteSort',
+    'submitSession',
+    {'request': request},
+  );
+
+  /// Returns recent educational Sort It Right sessions (newest first).
+  _ida.Future<List<_ije0dthp.WasteSortSession>> getRecentSessions({
+    int? userProfileId,
+    String? playerIdentifier,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_ije0dthp.WasteSortSession>>(
+    'wasteSort',
+    'getRecentSessions',
+    {
+      'userProfileId': userProfileId,
+      'playerIdentifier': playerIdentifier,
+      'limit': limit,
+    },
+  );
+}
+
 class Client extends _isc.ServerpodClientShared {
   Client(
     String host, {
@@ -95,8 +148,13 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGame game = EndpointGame(this);
 
+  late final EndpointWasteSort wasteSort = EndpointWasteSort(this);
+
   @override
-  Map<String, _isc.EndpointRef> get endpointRefLookup => {'game': game};
+  Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'game': game,
+    'wasteSort': wasteSort,
+  };
 
   @override
   Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {};

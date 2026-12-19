@@ -1,0 +1,8 @@
+### Request payload sent when a player finishes a Sort It Right session.
+### Score and correct count are intentionally excluded; the server computes them.
+class: SubmitWasteSortRequest
+fields:
+  userProfileId: int?
+  playerIdentifier: String?
+  answers: List<WasteSortAnswer>
+  clientCompletedAt: DateTime?

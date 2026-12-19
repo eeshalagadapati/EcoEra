@@ -2,6 +2,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:greenblock/games/sort_it_right/sort_it_right_screen.dart';
 import 'package:greenblock/screens/main_shell.dart';
 import 'package:greenblock/theme/greenblock_theme.dart';
 import 'package:greenblock/widgets/greenblock_bottom_nav_bar.dart';
@@ -132,7 +133,7 @@ void main() {
     expect(find.text('+40'), findsOneWidget);
   });
 
-  testWidgets('MainShell renders five ordered tabs and switches screens', (
+  testWidgets('MainShell renders six ordered tabs and switches screens', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -140,11 +141,19 @@ void main() {
         theme: GreenblockTheme.light(),
         home: const MainShell(
           homeScreen: Scaffold(body: Center(child: Text('Home Content'))),
+          gamesScreen: Scaffold(body: Center(child: Text('Games'))),
         ),
       ),
     );
 
-    const expectedLabels = ['Home', 'Map', 'Report', 'Events', 'Profile'];
+    const expectedLabels = [
+      'Home',
+      'Map',
+      'Games',
+      'Report',
+      'Events',
+      'Profile',
+    ];
     double? previousX;
     for (final label in expectedLabels) {
       final finder = find.descendant(
@@ -162,8 +171,8 @@ void main() {
     // Starts on Home.
     expect(find.text('Home Content'), findsOneWidget);
 
-    // Switches cleanly through Map, Report, Events, and Profile.
-    for (final label in ['Map', 'Report', 'Events', 'Profile']) {
+    // Switches cleanly through Map, Games, Report, Events, and Profile.
+    for (final label in ['Map', 'Games', 'Report', 'Events', 'Profile']) {
       await tester.tap(
         find.descendant(
           of: find.byType(GreenblockBottomNavBar),
@@ -220,5 +229,156 @@ void main() {
         .getSize(find.byType(GreenblockBottomNavBar))
         .height;
     expect(barHeight, greaterThanOrEqualTo(122));
+  });
+
+  testWidgets('SortItRightScreen plays a round, gives feedback, and replays', (
+    tester,
+  ) async {
+    final items = [
+      WasteSortItem(
+        itemKey: 'plastic-bottle',
+        name: 'Plastic Water Bottle',
+        iconKey: 'bottle',
+        correctBin: WasteBinType.recyclable,
+        explanation: 'Clean plastic bottles belong in recycling.',
+      ),
+      WasteSortItem(
+        itemKey: 'banana-peel',
+        name: 'Banana Peel',
+        iconKey: 'fruit',
+        correctBin: WasteBinType.organic,
+        explanation: 'Fruit peels break down naturally in compost.',
+      ),
+    ];
+
+    var submittedCount = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GreenblockTheme.light(),
+        home: SortItRightScreen(
+          loadItems: () async => items,
+          loadRecentSessions: () async => const [],
+          submitSession: (request) async {
+            submittedCount += 1;
+            return WasteSortSessionResult(
+              session: WasteSortSession(
+                id: 1,
+                playerIdentifier: 'tester',
+                gameKey: 'sort_it_right',
+                participationType: 'educational_game',
+                score: 10,
+                correctCount: 1,
+                totalQuestions: 2,
+                completedAt: DateTime.now().toUtc(),
+              ),
+              feedback: const [],
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Plastic Water Bottle'), findsOneWidget);
+    await tester.tap(find.text('Recyclable'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nice sorting! +10 pts'), findsOneWidget);
+    expect(
+      find.text('Clean plastic bottles belong in recycling.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Next item'));
+    await tester.pumpAndSettle();
+    expect(find.text('Banana Peel'), findsOneWidget);
+
+    // Wrong choice is handled kindly without deducting points.
+    await tester.tap(find.text('General waste'));
+    await tester.pumpAndSettle();
+    expect(find.text('Good try! Belongs in Organic'), findsOneWidget);
+    expect(find.text('10 pts'), findsWidgets);
+
+    await tester.tap(find.text('See results'));
+    await tester.pumpAndSettle();
+    expect(submittedCount, 1);
+    expect(find.text('Round complete!'), findsOneWidget);
+    expect(find.text('Session saved to EcoEra'), findsOneWidget);
+    expect(
+      find.textContaining('Educational game participation only'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Play again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Plastic Water Bottle'), findsOneWidget);
+  });
+
+  testWidgets('SortItRightScreen stays playable offline with Retry save', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GreenblockTheme.light(),
+        home: SortItRightScreen(
+          loadItems: () async => [
+            WasteSortItem(
+              itemKey: 'plastic-bottle',
+              name: 'Plastic Water Bottle',
+              iconKey: 'bottle',
+              correctBin: WasteBinType.recyclable,
+              explanation: 'Clean plastic bottles belong in recycling.',
+            ),
+          ],
+          loadRecentSessions: () async => throw Exception('offline'),
+          submitSession: (_) async => throw Exception('offline'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Recyclable'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('See results'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Round complete!'), findsOneWidget);
+    expect(find.text('Retry save'), findsOneWidget);
+    expect(
+      find.textContaining('Could not reach the EcoEra server'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('MainShell uses sidebar with no bottom nav on desktop widths', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GreenblockTheme.light(),
+        home: const MainShell(
+          homeScreen: Scaffold(body: Center(child: Text('Desktop Home'))),
+          gamesScreen: Scaffold(body: Center(child: Text('Desktop Games'))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(GreenblockBottomNavBar), findsNothing);
+    expect(find.text('Greenblock'), findsOneWidget);
+    expect(find.text('Desktop Home'), findsOneWidget);
+
+    await tester.tap(find.text('Games'));
+    await tester.pumpAndSettle();
+    expect(find.text('Desktop Games'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Desktop Home'), findsOneWidget);
   });
 }

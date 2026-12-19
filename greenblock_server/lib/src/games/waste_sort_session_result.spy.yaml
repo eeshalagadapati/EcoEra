@@ -1,0 +1,5 @@
+### Response returned after the server validates and saves a game session.
+class: WasteSortSessionResult
+fields:
+  session: WasteSortSession
+  feedback: List<WasteSortAnswerFeedback>
